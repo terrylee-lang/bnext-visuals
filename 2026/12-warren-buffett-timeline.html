@@ -169,7 +169,7 @@
     line-height: 1.6;
   }
 
-  .timeline-section { padding: 36px 36px 40px; }
+  .timeline-section { padding: 32px 34px 36px; }
   .section-kicker {
     color: var(--cool-600);
     font-family: "Inter", "Noto Sans TC", sans-serif;
@@ -179,7 +179,7 @@
     text-transform: uppercase;
   }
   h2 {
-    margin: 6px 0 28px;
+    margin: 6px 0 24px;
     font-size: 23px;
     line-height: 1.4;
     letter-spacing: 0.02em;
@@ -193,6 +193,7 @@
     flex-direction: column;
     gap: 20px;
   }
+  .timeline.packed { display: block; }
   .timeline::before {
     content: "";
     position: absolute;
@@ -203,11 +204,21 @@
     transform: translateX(-1px);
     background: var(--warm-300);
   }
+  .timeline.packed::before {
+    top: 24px;
+    bottom: var(--spine-bottom, 24px);
+  }
   .event {
     display: grid;
     grid-template-columns: 1fr 56px 1fr;
     align-items: start;
     position: relative;
+  }
+  .timeline.packed .event {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
   }
   .event-card {
     grid-row: 1;
@@ -217,8 +228,11 @@
     border: 1px solid var(--warm-300);
     border-radius: 8px;
   }
+  .timeline.packed .event-card { pointer-events: auto; }
   .event:nth-child(odd) .event-card { grid-column: 1; }
   .event:nth-child(even) .event-card { grid-column: 3; }
+  .event.is-left .event-card { grid-column: 1; }
+  .event.is-right .event-card { grid-column: 3; }
   .event-node {
     grid-column: 2;
     grid-row: 1;
@@ -239,8 +253,10 @@
     background: var(--warm-300);
     z-index: 1;
   }
-  .event:nth-child(odd) .event-node::before { left: 0; }
-  .event:nth-child(even) .event-node::before { right: 0; }
+  .event:nth-child(odd) .event-node::before { left: 0; right: auto; }
+  .event:nth-child(even) .event-node::before { right: 0; left: auto; }
+  .event.is-left .event-node::before { left: 0; right: auto; }
+  .event.is-right .event-node::before { right: 0; left: auto; }
   .event.anchor .event-node::before { background: var(--bn-orange); }
   .node-dot {
     position: relative;
@@ -386,9 +402,12 @@
     .summary-num { font-size: 21px; }
     .timeline-section { padding: 28px 20px 32px; }
     h2 { margin-bottom: 22px; font-size: 20px; }
-    .timeline { display: flex; flex-direction: column; gap: 16px; padding-left: 34px; }
-    .timeline::before { left: 7px; top: 22px; bottom: 22px; transform: none; }
-    .event { display: block; position: relative; }
+    .timeline,
+    .timeline.packed { display: flex; flex-direction: column; gap: 16px; padding-left: 34px; height: auto !important; }
+    .timeline::before,
+    .timeline.packed::before { left: 7px; top: 22px; bottom: 22px; transform: none; }
+    .event,
+    .timeline.packed .event { display: block; position: relative; top: auto !important; pointer-events: auto; }
     .event-node {
       position: absolute;
       left: -34px;
@@ -398,7 +417,9 @@
       justify-content: flex-start;
     }
     .event:nth-child(odd) .event-node::before,
-    .event:nth-child(even) .event-node::before {
+    .event:nth-child(even) .event-node::before,
+    .event.is-left .event-node::before,
+    .event.is-right .event-node::before {
       left: 16px;
       right: auto;
       width: 18px;
@@ -422,7 +443,7 @@
 <body>
 <main class="wrapper" id="wrapper">
   <div class="hero">
-    <img src="12-warren-buffett-hero.png" alt="巴菲特手繪速寫紀念肖像">
+    <img src="20261202-analysis-warren-buffett-hero.png" alt="巴菲特手繪速寫紀念肖像">
     <div class="hero-label">
       <span>BUSINESS NEXT · PROFILE</span>
       <strong>巴菲特大事記</strong>
@@ -491,7 +512,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">1948年</span><span class="event-title">華頓時期穿皮草搞怪登雜誌</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-1948-wharton.png" alt="18歲的巴菲特穿皮草大衣、戴圓頂禮帽叼雪茄站於老舊勞斯萊斯旁手繪素描">
+            <img src="20261202-analysis-warren-buffett-1948-wharton.png" alt="18歲的巴菲特穿皮草大衣、戴圓頂禮帽叼雪茄站於老舊勞斯萊斯旁手繪素描">
             <figcaption>18歲就讀華頓商學院時期的巴菲特，穿復古皮草大衣站於老舊勞斯萊斯旁。</figcaption>
           </figure>
           <div class="event-body">
@@ -506,7 +527,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">1951年</span><span class="event-title">哥大畢業並完成卡內基演講課</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-1951-graham.png" alt="年輕時的巴菲特與哥倫比亞大學導師葛拉漢手繪素描">
+            <img src="20261202-analysis-warren-buffett-1951-graham.png" alt="年輕時的巴菲特與哥倫比亞大學導師葛拉漢手繪素描">
             <figcaption>年輕時的巴菲特（左）與哥倫比亞大學導師葛拉漢（右）。</figcaption>
           </figure>
           <div class="event-body">
@@ -521,7 +542,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">1952年4月</span><span class="event-title">與第一任妻子蘇西結婚</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-1952-susie.png" alt="年輕時的巴菲特與第一任妻子蘇西及襁褓中的孩子手繪素描">
+            <img src="20261202-analysis-warren-buffett-1952-susie.png" alt="年輕時的巴菲特與第一任妻子蘇西及襁褓中的孩子手繪素描">
             <figcaption>年輕時的巴菲特與第一任妻子蘇西及襁褓中的孩子。</figcaption>
           </figure>
           <div class="event-body">
@@ -558,7 +579,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">1959年</span><span class="event-title">結識靈魂搭檔蒙格</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-1959-munger.png" alt="中年時期的巴菲特與靈魂搭檔蒙格手繪素描">
+            <img src="20261202-analysis-warren-buffett-1959-munger.png" alt="中年時期的巴菲特與靈魂搭檔蒙格手繪素描">
             <figcaption>中年時期的巴菲特（左）與靈魂搭檔蒙格（右）。</figcaption>
           </figure>
           <div class="event-body">
@@ -573,7 +594,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">1965年5月10日</span><span class="event-title">賭氣買下波克夏控制權</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-1965-mill.png" alt="昔日位於新英格蘭的波克夏海瑟威紡織廠手繪速寫">
+            <img src="20261202-analysis-warren-buffett-1965-mill.png" alt="昔日位於新英格蘭的波克夏海瑟威紡織廠手繪速寫">
             <figcaption>昔日位於新英格蘭的波克夏海瑟威紡織廠舊貌。</figcaption>
           </figure>
           <div class="event-body">
@@ -610,7 +631,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">2006年</span><span class="event-title">承諾捐出多數財富並再婚</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-2006-astrid.png" alt="巴菲特與第二任妻子艾絲翠手繪素描">
+            <img src="20261202-analysis-warren-buffett-2006-astrid.png" alt="巴菲特與第二任妻子艾絲翠手繪素描">
             <figcaption>巴菲特與第二任妻子艾絲翠（右）。</figcaption>
           </figure>
           <div class="event-body">
@@ -647,7 +668,7 @@
         <div class="event-card">
           <div class="event-head"><span class="event-year">2025至2026年</span><span class="event-title">完成交棒與96歲謝幕</span></div>
           <figure class="event-media">
-            <img src="12-warren-buffett-2026-howard.png" alt="巴菲特與接任波克夏董事長的長子霍華德及孫子手繪素描">
+            <img src="20261202-analysis-warren-buffett-2026-howard.png" alt="巴菲特與接任波克夏董事長的長子霍華德及孫子手繪素描">
             <figcaption>巴菲特（右）與接任波克夏董事長的長子霍華德（左）及孫子（中）。</figcaption>
           </figure>
           <div class="event-body">
@@ -675,8 +696,73 @@
 
 <script>
 (() => {
-  if (!new URLSearchParams(location.search).has("preview")) return;
   const wrapper = document.getElementById("wrapper");
+  const timeline = document.querySelector(".timeline");
+  const events = Array.from(timeline.querySelectorAll(".event"));
+  let rafId = 0;
+
+  const layoutTimeline = () => {
+    if (wrapper.clientWidth <= 640) {
+      timeline.classList.remove("packed");
+      timeline.style.height = "";
+      timeline.style.removeProperty("--spine-bottom");
+      events.forEach((ev) => {
+        ev.style.top = "";
+        ev.classList.remove("is-left", "is-right");
+      });
+      return;
+    }
+
+    const colY = { left: 0, right: 0 };
+    const gap = 18;
+    const minStep = 68;
+    let lastTop = -minStep;
+    let maxBottom = 0;
+
+    timeline.classList.add("packed");
+    events.forEach((ev, index) => {
+      const side = index === 0 ? "left" : (colY.left <= colY.right ? "left" : "right");
+      ev.classList.toggle("is-left", side === "left");
+      ev.classList.toggle("is-right", side === "right");
+
+      const top = Math.max(colY[side], lastTop + minStep);
+      ev.style.top = top + "px";
+
+      const card = ev.querySelector(".event-card");
+      const cardH = Math.ceil(card.getBoundingClientRect().height);
+      colY[side] = top + cardH + gap;
+      lastTop = top;
+      if (top + cardH > maxBottom) maxBottom = top + cardH;
+    });
+
+    timeline.style.height = maxBottom + "px";
+    timeline.style.setProperty("--spine-bottom", Math.max(24, maxBottom - (lastTop + 24)) + "px");
+  };
+
+  const scheduleLayout = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      layoutTimeline();
+    });
+  };
+
+  layoutTimeline();
+  document.addEventListener("DOMContentLoaded", scheduleLayout);
+  window.addEventListener("load", layoutTimeline);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutTimeline);
+  }
+  timeline.querySelectorAll("img").forEach((img) => {
+    if (!img.complete) img.addEventListener("load", scheduleLayout, { once: true });
+  });
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(scheduleLayout).observe(wrapper);
+  } else {
+    window.addEventListener("resize", scheduleLayout);
+  }
+
+  if (!new URLSearchParams(location.search).has("preview")) return;
   const toolbar = document.getElementById("previewToolbar");
   const desktopButton = document.getElementById("desktopButton");
   const mobileButton = document.getElementById("mobileButton");
@@ -689,6 +775,8 @@
     mobileButton.classList.toggle("active", !desktop);
     desktopButton.setAttribute("aria-pressed", String(desktop));
     mobileButton.setAttribute("aria-pressed", String(!desktop));
+    scheduleLayout();
+    setTimeout(layoutTimeline, 270);
   };
 
   desktopButton.addEventListener("click", () => setMode("desktop"));
