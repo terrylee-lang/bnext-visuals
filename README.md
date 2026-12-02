@@ -10,6 +10,7 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| 巴菲特96年傳奇人生與商戰節點 | 再見了巴菲特：1930至2026年15個關鍵時刻，搭配8張統一手繪彩色素描圖。桌機實測5,883px，建議iframe高度5,983px；手機於框內捲動。 | 2026-12-02 | [`2026/12-warren-buffett-timeline.html`](./2026/12-warren-buffett-timeline.html) |
 | 發現不明扣款，現在該做什麼？ | 全支付、街口、LINE Pay與LINE Pay Money互動分流卡，選扣款來源查看官方客服、深夜通報與處理步驟。手機於框內捲動。 | 2026-11-23 | [`2026/11-mobile-payment-fraud-guide.html`](./2026/11-mobile-payment-fraud-guide.html) |
 | 發現盜刷，現在該做什麼？ | 信用卡盜刷自保指南：三情境切換行動步驟，附申訴30日回覆與60日評議期限。桌機三情境實測1116px，建議iframe高度1207px；手機於框內捲動。 | 2026-11-20 | [`2026/11-credit-card-fraud-action-guide.html`](./2026/11-credit-card-fraud-action-guide.html) |
 | 如何關閉網銀非約定轉帳？選銀行查設定與客服 | 12家銀行互動查詢：關閉管道或客服電話、可複製問句、開啟驗證與官方來源。附名詞解釋、關閉注意事項及異常處理。桌機展開最長1580px，iframe高度1671px；手機於框內捲動。資料查閱日期2026/11/19。 | 2026-11-19 | [`2026/11-bank-transfer-safety-lookup.html`](./2026/11-bank-transfer-safety-lookup.html) |

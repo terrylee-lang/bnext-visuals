@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴菲特96年人生大事記 ｜ 數位時代</title>
+<meta name="description" content="從1930年出生奧馬哈、11歲首買股票、1965年接掌波克夏到2026年96歲謝幕，回顧巴菲特跨越大半世紀的關鍵商戰與人生節點。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-orange-deep: #E55A0F;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --hairline: rgba(15, 26, 46, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    padding: 24px 14px;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    text-wrap: pretty;
+  }
+  h1, h2, .deck, .event-title { text-wrap: balance; }
+  a { color: inherit; }
+
+  .wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  .hero {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--paper-3);
+    border-bottom: 1px solid var(--warm-300);
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-label {
+    position: absolute;
+    left: 28px;
+    bottom: 26px;
+    max-width: 310px;
+    padding: 13px 18px 12px;
+    background: rgba(250, 247, 241, 0.92);
+    border-left: 4px solid var(--bn-orange);
+  }
+  .hero-label span {
+    display: block;
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 1.6px;
+    color: var(--cool-600);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hero-label strong {
+    display: block;
+    margin-top: 5px;
+    font-family: "Noto Serif TC", "PingFang TC", serif;
+    font-size: 26px;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    color: var(--bn-black);
+  }
+
+  header {
+    padding: 34px 36px 28px;
+    border-bottom: 3px solid var(--bn-black);
+  }
+  .kicker {
+    margin-bottom: 10px;
+    color: var(--bn-orange-deep);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: 32px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    font-weight: 900;
+    color: var(--bn-black);
+  }
+  h1 .underline {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 7px;
+    text-decoration-color: var(--bn-orange);
+  }
+  .deck {
+    max-width: 740px;
+    margin: 0;
+    color: var(--cool-600);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 12px 36px;
+    background: var(--paper-3);
+    border-bottom: 1px solid var(--warm-300);
+    color: var(--cool-600);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 13px;
+  }
+  .meta-chunk { white-space: nowrap; }
+  .meta-bar strong { color: var(--bn-black); }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--warm-300);
+  }
+  .summary-item {
+    min-height: 118px;
+    padding: 18px 20px;
+    border-right: 1px solid var(--warm-300);
+    background: var(--paper-2);
+  }
+  .summary-item:last-child { border-right: 0; }
+  .summary-num {
+    color: var(--bn-black);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-feature-settings: "tnum" 1;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .summary-item.key .summary-num { color: var(--bn-orange); }
+  .summary-label {
+    margin-top: 6px;
+    color: var(--cool-600);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .timeline-section { padding: 36px 36px 40px; }
+  .section-kicker {
+    color: var(--cool-600);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 6px 0 28px;
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    font-weight: 900;
+    color: var(--bn-black);
+  }
+
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-1px);
+    background: var(--warm-300);
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    align-items: start;
+    position: relative;
+  }
+  .event-card {
+    grid-row: 1;
+    align-self: start;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+  }
+  .event:nth-child(odd) .event-card { grid-column: 1; }
+  .event:nth-child(even) .event-card { grid-column: 3; }
+  .event-node {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .event-node::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    transform: translateY(-50%);
+    background: var(--warm-300);
+    z-index: 1;
+  }
+  .event:nth-child(odd) .event-node::before { left: 0; }
+  .event:nth-child(even) .event-node::before { right: 0; }
+  .event.anchor .event-node::before { background: var(--bn-orange); }
+  .node-dot {
+    position: relative;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    background: var(--paper);
+    border: 3px solid var(--bn-navy);
+    border-radius: 50%;
+  }
+  .event.anchor .node-dot { background: var(--bn-orange); border-color: var(--bn-orange); }
+  .event.anchor .event-card { border-color: var(--bn-orange); }
+  .event-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 13px 16px 11px;
+    background: var(--paper-3);
+    border-bottom: 1px solid var(--warm-300);
+  }
+  .event-year {
+    color: var(--bn-black);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-feature-settings: "tnum" 1;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .event.anchor .event-year { color: var(--bn-orange-deep); }
+  .event-title {
+    color: var(--bn-black);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .event-body { padding: 12px 16px 15px; }
+  .event-desc {
+    margin: 0;
+    color: var(--bn-black);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .event-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 8px;
+    color: var(--cool-600);
+    background: var(--paper-2);
+    border: 1px solid var(--warm-300);
+    border-radius: 0;
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .event-media {
+    margin: 0;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--warm-300);
+  }
+  .event-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .event-media figcaption {
+    padding: 7px 16px;
+    color: var(--cool-600);
+    font-size: 12px;
+    line-height: 1.5;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .note {
+    margin-top: 28px;
+    padding: 15px 18px;
+    background: var(--paper-3);
+    border-left: 4px solid var(--bn-orange);
+    color: var(--cool-600);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .note strong { color: var(--bn-black); }
+
+  footer {
+    padding: 18px 36px 20px;
+    background: var(--bn-navy);
+    color: var(--paper);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  footer strong { color: var(--paper); }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
+  .source-line { margin-top: 6px; color: var(--paper-4); }
+
+  /* 編輯內部預覽工具列，僅 ?preview=1 時顯示 */
+  .preview-toolbar {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    gap: 2px;
+    padding: 4px;
+    background: var(--bn-navy);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px;
+    color: var(--paper-4);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+  @container (max-width: 640px) {
+    .hero { aspect-ratio: 4 / 3; }
+    .hero img { object-position: 86% center; }
+    .hero-label { left: 14px; bottom: 14px; max-width: 250px; padding: 8px 12px; }
+    .hero-label strong { font-size: 19px; }
+    header { padding: 26px 20px 22px; }
+    h1 { font-size: 25px; }
+    .deck { font-size: 15px; }
+    .meta-bar { display: block; padding: 11px 20px; }
+    .meta-chunk { display: block; margin: 2px 0; }
+    .meta-sep { display: none; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+    .summary-item { min-height: 0; padding: 15px 16px; border-bottom: 1px solid var(--warm-300); }
+    .summary-item:nth-child(even) { border-right: 0; }
+    .summary-item:nth-last-child(-n+2) { border-bottom: 0; }
+    .summary-num { font-size: 21px; }
+    .timeline-section { padding: 28px 20px 32px; }
+    h2 { margin-bottom: 22px; font-size: 20px; }
+    .timeline { display: flex; flex-direction: column; gap: 16px; padding-left: 34px; }
+    .timeline::before { left: 7px; top: 22px; bottom: 22px; transform: none; }
+    .event { display: block; position: relative; }
+    .event-node {
+      position: absolute;
+      left: -34px;
+      top: 0;
+      width: 34px;
+      height: 44px;
+      justify-content: flex-start;
+    }
+    .event:nth-child(odd) .event-node::before,
+    .event:nth-child(even) .event-node::before {
+      left: 16px;
+      right: auto;
+      width: 18px;
+    }
+    .node-dot { width: 16px; height: 16px; }
+    .event-card { width: 100%; }
+    .event-head { gap: 4px 8px; padding: 11px 13px 10px; }
+    .event-media figcaption { padding: 6px 14px; }
+    .event-body { padding: 12px 14px 14px; }
+    .event-year { font-size: 15px; }
+    .event-title { font-size: 14px; }
+    .event-desc { font-size: 14px; }
+    footer { padding: 16px 20px 18px; }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 10px 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrapper" id="wrapper">
+  <div class="hero">
+    <img src="12-warren-buffett-hero.png" alt="巴菲特手繪速寫紀念肖像">
+    <div class="hero-label">
+      <span>BUSINESS NEXT · PROFILE</span>
+      <strong>巴菲特大事記</strong>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker">人物大事記 · TIMELINE</div>
+    <h1>巴菲特96年傳奇人生與<span class="underline">商戰節點</span></h1>
+    <p class="deck">從1930年出生於奧馬哈、11歲買進首檔股票，到1965年接掌波克夏海瑟威並完成2026年世代交棒，15個改變他與華爾街的關鍵時刻。</p>
+  </header>
+
+  <div class="meta-bar">
+    <span class="meta-chunk">更新：<strong>2026年12月2日</strong></span>
+    <span class="meta-sep">｜</span>
+    <span class="meta-chunk">製作：<strong>《數位時代》</strong></span>
+  </div>
+
+  <div class="summary" aria-label="巴菲特生涯關鍵數字">
+    <div class="summary-item">
+      <div class="summary-num">1930至2026</div>
+      <div class="summary-label">享壽96歲，見證道瓊工業指數從41點跨越5萬點</div>
+    </div>
+    <div class="summary-item key">
+      <div class="summary-num">19.7%</div>
+      <div class="summary-label">1965至2025年波克夏每股市值年複合成長率，同期S&P 500為10.5%</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">逾1兆美元</div>
+      <div class="summary-label">波克夏市值規模（約新台幣32兆9,500億元）</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">至少660億美元</div>
+      <div class="summary-label">累計慈善捐款（約新台幣2兆1,747億元，《美聯社》統計；《路透》統計逾760億美元）</div>
+    </div>
+  </div>
+
+  <section class="timeline-section">
+    <div class="section-kicker">CHRONOLOGY · 15 MOMENTS</div>
+    <h2>從孤獨男孩到奧馬哈先知的15個時刻</h2>
+
+    <div class="timeline">
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1930年8月30日</span><span class="event-title">出生於奧馬哈</span></div>
+          <div class="event-body">
+            <p class="event-desc">出生於內布拉斯加州奧馬哈，正值美國大蕭條開端；父親霍華德（Howard Buffett）為股票經紀人，日後當選四屆聯邦眾議員。</p>
+            <span class="event-tag">早年背景</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1941年</span><span class="event-title">11歲買進人生首批股票</span></div>
+          <div class="event-body">
+            <p class="event-desc">替自己與姊姊各買3股Cities Service特別股，小賺脫手後股價隨即大漲，教會他投資的耐心。</p>
+            <span class="event-tag">投資啟蒙</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1948年</span><span class="event-title">華頓時期穿皮草搞怪登雜誌</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-1948-wharton.png" alt="18歲的巴菲特穿皮草大衣、戴圓頂禮帽叼雪茄站於老舊勞斯萊斯旁手繪素描">
+            <figcaption>18歲就讀華頓商學院時期的巴菲特，穿復古皮草大衣站於老舊勞斯萊斯旁。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">就讀賓州大學華頓商學院期間，穿1920年代復古浣熊皮大衣、戴禮帽叼雪茄登上學生雜誌《Penn Pics》1948年11月號封面；也曾與友合買老舊勞斯萊斯整修出租，展現年少愛搞怪的反差面貌。</p>
+            <span class="event-tag">年少反差</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1951年</span><span class="event-title">哥大畢業並完成卡內基演講課</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-1951-graham.png" alt="年輕時的巴菲特與哥倫比亞大學導師葛拉漢手繪素描">
+            <figcaption>年輕時的巴菲特（左）與哥倫比亞大學導師葛拉漢（右）。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">在哥倫比亞大學師從葛拉漢（Benjamin Graham），並帶現金赴奧馬哈報名卡內基課程克服嚴重社恐，日後辦公室只掛這張證書。</p>
+            <span class="event-tag">自我重塑</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1952年4月</span><span class="event-title">與第一任妻子蘇西結婚</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-1952-susie.png" alt="年輕時的巴菲特與第一任妻子蘇西及襁褓中的孩子手繪素描">
+            <figcaption>年輕時的巴菲特與第一任妻子蘇西及襁褓中的孩子。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">兩人育有三名子女，1970年代末蘇西搬往舊金山分居但始終未離婚，直至2004年7月中風辭世。</p>
+            <span class="event-tag">家庭生活</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1956年</span><span class="event-title">在家中創立首檔投資合夥基金</span></div>
+          <div class="event-body">
+            <p class="event-desc">運用「撿菸蒂」策略挖掘股價低於資產價值的冷門公司，至1968年底創造年均25.3%報酬。</p>
+            <span class="event-tag">合夥創業</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1958年</span><span class="event-title">買下奧馬哈五房老屋</span></div>
+          <div class="event-body">
+            <p class="event-desc">以31,500美元（約新台幣104萬元）購屋並居住至今，他稱之為人生「第三好的投資」。</p>
+            <span class="event-tag">簡樸日常</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1959年</span><span class="event-title">結識靈魂搭檔蒙格</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-1959-munger.png" alt="中年時期的巴菲特與靈魂搭檔蒙格手繪素描">
+            <figcaption>中年時期的巴菲特（左）與靈魂搭檔蒙格（右）。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">兩人在奧馬哈相識一拍即合；蒙格（Charlie Munger）日後引導他轉向「以合理價格買進偉大企業」。</p>
+            <span class="event-tag">關鍵夥伴</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event anchor">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1965年5月10日</span><span class="event-title">賭氣買下波克夏控制權</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-1965-mill.png" alt="昔日位於新英格蘭的波克夏海瑟威紡織廠手繪速寫">
+            <figcaption>昔日位於新英格蘭的波克夏海瑟威紡織廠舊貌。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">紡織廠管理層將口頭談妥的每股11.50美元回購價壓低至11.375美元，巴菲特一怒之下吃下整家公司，成為日後資本帝國起點。</p>
+            <span class="event-tag">帝國起點</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1969年</span><span class="event-title">投機狂熱尾聲解散合夥基金</span></div>
+          <div class="event-body">
+            <p class="event-desc">拒絕在泡沫裡硬拚，把資金退還合夥人，集中以波克夏為收購與保險浮存金的長期平台。</p>
+            <span class="event-tag">戰略轉型</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">1991年</span><span class="event-title">出面挽救所羅門兄弟國債醜聞</span></div>
+          <div class="event-body">
+            <p class="event-desc">接管投行危局並赴美國國會作證，立下鐵律：「替公司虧錢可以理解，毀掉一絲聲譽我會毫不留情。」</p>
+            <span class="event-tag">危機定錨</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">2006年</span><span class="event-title">承諾捐出多數財富並再婚</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-2006-astrid.png" alt="巴菲特與第二任妻子艾絲翠手繪素描">
+            <figcaption>巴菲特與第二任妻子艾絲翠（右）。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">宣布將多數持股捐作慈善（2010年與蓋茲發起捐贈誓言），同年8月30日76歲生日迎娶長年伴侶艾絲翠（Astrid Menks）。</p>
+            <span class="event-tag">慈善與再婚</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event anchor">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">2008年9月</span><span class="event-title">金融海嘯注資高盛與奇異</span></div>
+          <div class="event-body">
+            <p class="event-desc">雷曼兄弟倒閉後合計投入80億美元（約新台幣2,636億元）穩住華爾街，同時公開宣告用個人帳戶買進美股。</p>
+            <span class="event-tag">海嘯救援</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event anchor">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">2016年</span><span class="event-title">反轉看空成見，首度買進蘋果</span></div>
+          <div class="event-body">
+            <p class="event-desc">2012年仍主張放空蘋果，四年後完成「反學習」投入10億美元（約新台幣330億元）並加碼，至2023年底持股逾1,750億美元（約新台幣5兆7,663億元）。</p>
+            <span class="event-tag">反學習轉折</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+
+      <article class="event anchor">
+        <div class="event-card">
+          <div class="event-head"><span class="event-year">2025至2026年</span><span class="event-title">完成交棒與96歲謝幕</span></div>
+          <figure class="event-media">
+            <img src="12-warren-buffett-2026-howard.png" alt="巴菲特與接任波克夏董事長的長子霍華德及孫子手繪素描">
+            <figcaption>巴菲特（右）與接任波克夏董事長的長子霍華德（左）及孫子（中）。</figcaption>
+          </figure>
+          <div class="event-body">
+            <p class="event-desc">2026年1月1日阿貝爾（Greg Abel）接任執行長、9月18日長子霍華德接任董事長；12月1日巴菲特安詳離世，享壽96歲。</p>
+            <span class="event-tag">時代謝幕</span>
+          </div>
+        </div>
+        <div class="event-node"><span class="node-dot"></span></div>
+      </article>
+    </div>
+
+    <div class="note"><strong>資料口徑說明：</strong>結婚年份採《華爾街日報》與《紐約時報》一致紀錄（1952年4月）；卸任董事長日期採波克夏官方公告與《財星》（2026年9月18日）。新台幣換算以2026年12月2日台北外匯參考匯率1美元兌新台幣32.95元估算。</div>
+  </section>
+
+  <footer>
+    <strong>《數位時代》製作</strong>　｜　更新：2026年12月2日
+    <div class="source-line">資料來源：<a href="https://www.berkshirehathaway.com/dec0126.pdf" target="_blank" rel="noopener noreferrer">Berkshire Hathaway 官方公告</a>、<a href="https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d?st=xqUFdp" target="_blank" rel="noopener noreferrer">《華爾街日報》</a>、<a href="https://www.nytimes.com/2026/12/01/business/warren-buffett-dead.html" target="_blank" rel="noopener noreferrer">《紐約時報》</a>、<a href="https://www.investing.com/news/stock-market-news/warren-buffett-investing-titan-who-appealed-to-the-masses-dies-at-96-5060007" target="_blank" rel="noopener noreferrer">《路透》</a>、<a href="https://www.fortune.com/2026/12/01/warren-buffett-dead-obituary/" target="_blank" rel="noopener noreferrer">《財星》</a>、<a href="https://apnews.com/article/warren-buffett-dies-philanthropy-berkshire-hathaway-omaha-eb3d24dc3a4446eb853d72a21edd84e0" target="_blank" rel="noopener noreferrer">《美聯社》</a></div>
+  </footer>
+</main>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const desktopButton = document.getElementById("desktopButton");
+  const mobileButton = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    desktopButton.classList.toggle("active", desktop);
+    mobileButton.classList.toggle("active", !desktop);
+    desktopButton.setAttribute("aria-pressed", String(desktop));
+    mobileButton.setAttribute("aria-pressed", String(!desktop));
+  };
+
+  desktopButton.addEventListener("click", () => setMode("desktop"));
+  mobileButton.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+</body>
+</html>
