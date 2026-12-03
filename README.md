@@ -10,6 +10,7 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| 一審重判到二審逆轉無罪：Lawsnote案判什麼？ | 纏訟5年逆轉勝！Lawsnote遭法源控侵權二審改判無罪：一審與二審結果並列對照，拆解著作權法、刑法第359條與公平交易法第25條三條法律界線。桌機實測1,132px，建議iframe高度1,232px；手機於框內捲動。 | 2026-12-03 | [`2026/12-lawsnote-verdict-reversal.html`](./2026/12-lawsnote-verdict-reversal.html) |
 | 巴菲特96年傳奇人生與商戰節點 | 再見了巴菲特：1930至2026年15個關鍵時刻，搭配8張統一手繪彩色素描圖。桌機實測5,883px，建議iframe高度5,983px；手機於框內捲動。 | 2026-12-02 | [`2026/12-warren-buffett-timeline.html`](./2026/12-warren-buffett-timeline.html) |
 | 發現不明扣款，現在該做什麼？ | 全支付、街口、LINE Pay與LINE Pay Money互動分流卡，選扣款來源查看官方客服、深夜通報與處理步驟。手機於框內捲動。 | 2026-11-23 | [`2026/11-mobile-payment-fraud-guide.html`](./2026/11-mobile-payment-fraud-guide.html) |
 | 發現盜刷，現在該做什麼？ | 信用卡盜刷自保指南：三情境切換行動步驟，附申訴30日回覆與60日評議期限。桌機三情境實測1116px，建議iframe高度1207px；手機於框內捲動。 | 2026-11-20 | [`2026/11-credit-card-fraud-action-guide.html`](./2026/11-credit-card-fraud-action-guide.html) |

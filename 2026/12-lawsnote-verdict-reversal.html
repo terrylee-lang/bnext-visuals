@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一審重判到二審逆轉無罪：Lawsnote案判什麼？｜數位時代</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --orange: #FF6B1A;
+    --paper: #FAF7F1;
+    --paper2: #F5F3EF;
+    --paper3: #ECE8DF;
+    --ink: #1A1A1A;
+    --slate: #2A3142;
+    --muted: #5C6470;
+    --line: #D4D0C8;
+    --navy: #0F1A2E;
+    --font: "Inter", "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    padding: 24px 16px;
+    font: 17px/1.75 var(--font);
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p, dl, dt, dd { margin: 0; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .tnum {
+    font-family: Inter, "Noto Sans TC", sans-serif;
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  .content {
+    border-top: 4px solid var(--ink);
+    padding-top: 20px;
+  }
+
+  .kicker {
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+
+  .headline {
+    font-size: 28px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    font-weight: 900;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .headline span {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  .deck {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--slate);
+    text-wrap: balance;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: var(--paper3);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--slate);
+  }
+
+  .meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .meta-chunk {
+    white-space: nowrap;
+  }
+
+  .meta-sep {
+    color: var(--muted);
+  }
+
+  .section {
+    margin-top: 28px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .section-headline {
+    font-size: 22px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+    margin-bottom: 14px;
+  }
+
+  /* Section 1: Verdict Comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .verdict-card {
+    background: var(--paper2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .verdict-card.verdict-win {
+    border-left: 4px solid var(--orange);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 700;
+    border-radius: 0px;
+  }
+
+  .badge-guilty {
+    background: var(--paper3);
+    color: var(--slate);
+    border: 1px solid var(--line);
+  }
+
+  .badge-win {
+    background: var(--orange);
+    color: var(--paper);
+  }
+
+  .badge-civil {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  .court-meta {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .verdict-summary {
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+
+  .verdict-card.verdict-win .verdict-summary {
+    color: var(--orange);
+  }
+
+  .verdict-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .verdict-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .verdict-row dt {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .verdict-row dd {
+    color: var(--ink);
+  }
+
+  .card-note {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Section 2: Three Legal Boundaries */
+  .lines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .line-card {
+    background: var(--paper2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .line-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .line-num {
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 4px;
+  }
+
+  .law-ref {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .line-lead {
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .line-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  /* Context Strip */
+  .context-strip {
+    margin-top: 22px;
+    padding: 12px 16px;
+    background: var(--paper2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--slate);
+  }
+
+  .context-strip strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px 16px;
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .footer-brand {
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Preview Toolbar (hidden unless ?preview=1) */
+  .preview {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    gap: 6px;
+    padding: 6px;
+    background: var(--navy);
+    border: 1px solid var(--line);
+  }
+
+  .preview.enabled {
+    display: flex;
+  }
+
+  .preview button {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 0px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .preview button[aria-pressed="true"] {
+    background: var(--orange);
+    color: var(--paper);
+  }
+
+  body.preview-mode {
+    padding-top: 68px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 14px 10px; }
+    body.preview-mode { padding-top: 68px; }
+  }
+
+  @container (max-width: 640px) {
+    .content { padding-top: 16px; }
+    .headline { font-size: 24px; }
+    .deck { font-size: 15px; }
+    .section-headline { font-size: 20px; }
+
+    .meta-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+    }
+    .meta-left {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .meta-sep { display: none; }
+    .meta-chunk { white-space: normal; }
+
+    .compare-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .verdict-card { padding: 16px; }
+
+    .verdict-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .lines-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .line-card { padding: 16px; }
+
+    .footer {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-brand { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main class="wrapper">
+  <div class="content">
+    <header>
+      <p class="kicker">判決對照 · LAWSNOTE爬蟲案</p>
+      <h1 class="headline">一審重判到二審<span>逆轉無罪</span>：Lawsnote案判什麼？</h1>
+      <p class="deck">智慧財產及商業法院2026年12月3日撤銷逾新台幣1億元賠償與刑責，同時為公開法規與爬蟲釐清三條法律界線。</p>
+      <div class="meta-bar">
+        <div class="meta-left">
+          <span class="meta-chunk tnum">案號：114年度刑智上訴字第25號、114年度重附民上字第3號</span>
+          <span class="meta-sep" aria-hidden="true">|</span>
+          <span class="meta-chunk tnum">宣判：2026年12月3日</span>
+        </div>
+        <span class="meta-chunk">製作：《數位時代》</span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="fig1-title">
+      <div class="section-title">FIGURE 01 · 判決對照</div>
+      <h2 class="section-headline" id="fig1-title">一審重判與二審逆轉無罪</h2>
+      <div class="compare-grid">
+        <article class="verdict-card">
+          <div class="card-top">
+            <span class="badge badge-guilty">一審有罪</span>
+            <span class="court-meta tnum">新北地院｜2025年6月</span>
+          </div>
+          <p class="verdict-summary tnum">重判徒刑 · 連帶賠1.05億元</p>
+          <dl class="verdict-rows">
+            <div class="verdict-row">
+              <dt>創辦人刑責</dt>
+              <dd class="tnum">郭榮彥有期徒刑4年、謝復雅有期徒刑2年</dd>
+            </div>
+            <div class="verdict-row">
+              <dt>法人罰金</dt>
+              <dd class="tnum">七法公司罰金新台幣150萬元</dd>
+            </div>
+            <div class="verdict-row">
+              <dt>附帶民事</dt>
+              <dd class="tnum">連帶賠償新台幣1億545萬1,644元本息、宣告假執行，並禁止重製與命銷毀電磁紀錄</dd>
+            </div>
+          </dl>
+          <p class="card-note tnum">註：法源資訊原附帶民事求償逾新台幣3.16億元</p>
+        </article>
+
+        <article class="verdict-card verdict-win">
+          <div class="card-top">
+            <span class="badge badge-win">二審逆轉</span>
+            <span class="court-meta tnum">智慧財產及商業法院｜2026年12月3日</span>
+          </div>
+          <p class="verdict-summary">全部無罪 · 賠償撤銷</p>
+          <dl class="verdict-rows">
+            <div class="verdict-row">
+              <dt>創辦人刑責</dt>
+              <dd>撤銷一審判決，郭榮彥、謝復雅均無罪</dd>
+            </div>
+            <div class="verdict-row">
+              <dt>法人罰金</dt>
+              <dd>撤銷一審判決，七法公司無罪</dd>
+            </div>
+            <div class="verdict-row">
+              <dt>附帶民事</dt>
+              <dd class="tnum">撤銷逾新台幣1.05億元賠償、假執行與銷毀命令，駁回法源一審之訴</dd>
+            </div>
+          </dl>
+          <p class="card-note">註：刑事部分檢察官仍可上訴，附帶民事須待刑事上訴後始得隨同上訴</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fig2-title">
+      <div class="section-title">FIGURE 02 · 法律界線</div>
+      <h2 class="section-headline" id="fig2-title">無罪不是爬蟲免死金牌：法院釐清的三條界線</h2>
+      <div class="lines-grid">
+        <article class="line-card">
+          <div class="line-top">
+            <span class="line-num tnum">01</span>
+            <span class="badge badge-win">不構成侵權</span>
+          </div>
+          <p class="law-ref tnum">《著作權法》第7條第1項</p>
+          <h3 class="line-lead">法規沿革欠缺創作性</h3>
+          <p class="line-body">編輯著作須展現最低程度創意，不能單憑投入時間、人力或成本認定。法規沿革記載客觀修法歷程且受限於查詢功能，屬功能導向整理。</p>
+        </article>
+
+        <article class="line-card">
+          <div class="line-top">
+            <span class="line-num tnum">02</span>
+            <span class="badge badge-win">未構成刑責</span>
+          </div>
+          <p class="law-ref tnum">《刑法》第359條</p>
+          <h3 class="line-lead">逾越授權，但未造成實質損害</h3>
+          <p class="line-body">大量爬取已逾越法源容許範圍，但資料屬依法公開法規、不具排他利益，且無證據顯示造成伺服器異常負載、服務中斷或資料刪改。</p>
+        </article>
+
+        <article class="line-card">
+          <div class="line-top">
+            <span class="line-num tnum">03</span>
+            <span class="badge badge-civil">回歸民事途徑</span>
+          </div>
+          <p class="law-ref tnum">《公平交易法》第25條</p>
+          <h3 class="line-lead">市場競爭爭議留待民事救濟</h3>
+          <p class="line-body">藉爬蟲節省建置成本並與同業競爭，是否構成不公平競爭，屬法源能否另循民事訴訟主張的問題，不能據此推認成立刑責。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="context-strip tnum">
+      <strong>涉案資料規模：</strong>檢方起訴指2018年至2019年間自法源法律網爬取331,524筆法規電磁紀錄，包含法規沿革98,068筆、法規內容102,520筆與法規附件130,936筆。
+    </div>
+
+    <footer class="footer">
+      <span>資料來源：智慧財產及商業法院新聞稿（2026年12月3日）、郭榮彥臉書貼文</span>
+      <span class="footer-brand tnum">《數位時代》Business Next　|　製圖：2026.12.03</span>
+    </footer>
+  </div>
+</main>
+
+<nav class="preview" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" data-width="880" aria-pressed="true">桌機</button>
+  <button type="button" data-width="390" aria-pressed="false">手機</button>
+</nav>
+
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has('preview')) return;
+  const wrapper = document.querySelector('.wrapper');
+  const toolbar = document.querySelector('.preview');
+  const buttons = toolbar.querySelectorAll('button');
+  document.body.classList.add('preview-mode');
+  toolbar.classList.add('enabled');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      wrapper.style.maxWidth = btn.dataset.width + 'px';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)));
+    });
+  });
+})();
+</script>
+</body>
+</html>
