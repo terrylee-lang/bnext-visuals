@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「這都沒引起警訊？」甘迺迪 vs. 黃仁勳 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --hairline: rgba(15, 26, 46, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    padding: 24px 14px;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    text-wrap: pretty;
+  }
+  h1, .deck { text-wrap: balance; }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  /* Header */
+  header { padding: 8px 0 20px; border-bottom: 1px solid var(--warm-300); }
+  .kicker {
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--bn-orange);
+  }
+  h1 {
+    margin: 8px 0 10px;
+    font-size: 40px;
+    line-height: 1.3;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: var(--bn-black);
+  }
+  h1 .hl {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--bn-orange);
+  }
+  h1 .vs { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 700; color: var(--cool-600); }
+  .deck { margin: 0; font-size: 17px; line-height: 1.7; color: var(--cool-600); }
+  .chunk { white-space: nowrap; }
+  .sep { margin: 0 0.3em; }
+
+  .note {
+    margin: 18px 0 0;
+    padding: 10px 16px;
+    background: var(--paper-2);
+    border-left: 4px solid var(--bn-orange);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--bn-black);
+  }
+  .note strong { font-weight: 700; }
+
+  /* Chat */
+  .chat { padding: 20px 0 4px; }
+  .msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .msg.adj { margin-top: -8px; }
+  .avatar-gap { flex: 0 0 64px; width: 64px; }
+  .msg.h { flex-direction: row-reverse; }
+  .avatar {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    border: 1px solid var(--warm-300);
+    object-fit: cover;
+    background: var(--paper-3);
+  }
+  .body { max-width: min(640px, calc(100% - 76px)); min-width: 0; }
+  .msg.h .body { display: flex; flex-direction: column; align-items: flex-end; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin-bottom: 3px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .msg.h .meta { flex-direction: row-reverse; justify-content: flex-start; }
+  .who { font-weight: 700; color: var(--bn-black); }
+  .bubble {
+    padding: 10px 16px;
+    font-size: 17px;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+  .msg.k .bubble {
+    background: var(--paper-3);
+    color: var(--bn-black);
+    border: 1px solid var(--warm-300);
+    border-radius: 0 8px 8px 8px;
+  }
+  .msg.h .bubble {
+    background: var(--bn-navy);
+    color: var(--paper);
+    border: 1px solid var(--bn-navy);
+    border-radius: 8px 0 8px 8px;
+  }
+
+  /* 分鐘標記 */
+  .tick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0 14px;
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-feature-settings: 'tnum' 1;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cool-600);
+  }
+  .tick::before, .tick::after { content: ""; flex: 1; height: 1px; background: var(--warm-300); }
+
+  /* Footer */
+  footer {
+    margin-top: 8px;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--warm-300);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--cool-600);
+  }
+
+  /* 編輯內部預覽工具列，僅 ?preview=1 時顯示 */
+  .preview-toolbar {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    gap: 2px;
+    padding: 4px;
+    background: var(--bn-navy);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px;
+    color: var(--paper-4);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+  /* 手機軌：container query 主軌 */
+  @container (max-width: 640px) {
+    h1 { font-size: 28px; }
+    .deck { font-size: 15px; }
+    .deck .sep, footer .sep { display: none; }
+    .deck .chunk, footer .chunk { display: block; white-space: normal; }
+    .note { font-size: 14px; }
+    .chat { padding-top: 20px; }
+    .msg { gap: 10px; margin-bottom: 12px; }
+    .avatar { flex-basis: 52px; width: 52px; height: 52px; }
+    .avatar-gap { flex-basis: 52px; width: 52px; }
+    .body { max-width: calc(100% - 62px); }
+    .bubble { padding: 9px 14px; font-size: 17px; }
+    .tick { margin: 4px 0 12px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 16px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper" id="wrapper">
+
+  <header>
+    <div class="kicker">參院聽證完整對話</div>
+    <h1><span class="hl">「這都沒引起警訊？」</span>甘迺迪 <span class="vs">vs.</span> 黃仁勳</h1>
+    <p class="deck"><span class="chunk">2026年12月3日</span><span class="sep">｜</span><span class="chunk">美國參議院銀行委員會聽證會</span><span class="sep">｜</span><span class="chunk">甘迺迪質詢全程6分半</span></p>
+    <p class="note"><strong>黃樂（Alice Huang）</strong>：Megaspeed前高階主管，美方認為她是中國情報資產</p>
+  </header>
+
+  <main class="chat">
+    <div class="tick" role="separator"><span>影片 1:18</span></div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪（共和黨籍參議員）</span></div>
+        <div class="bubble">黃先生，我試著理解你。你打造了一家了不起的公司，而且是一家美國公司，我為此感到驕傲。但我今天早上醒來，看到電視在報你昨晚和幾位AI圈同行拿這整件事開玩笑。</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:19</span></div>
+    <div class="msg k cont">
+      <div class="avatar-gap"></div>
+      <div class="body"><div class="bubble">這讓你覺得好笑嗎？</div></div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳（輝達執行長）</span></div>
+        <div class="bubble">我不明白，我不知道你指的是什麼。那根本不是事實。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">是事實。你的公關人員可以把電視片段給你看。我對你的私德沒興趣，我們都認識一些人，出軌出得像放春假的兔子一樣。但這件事我得問你。</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:20</span></div>
+    <div class="msg k cont">
+      <div class="avatar-gap"></div>
+      <div class="body"><div class="bubble">你是否和公司一名資深員工發生過婚外情？</div></div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">是的，參議員，我有。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">你現在還在職，事實上你還是輝達執行長，她卻已經不在公司了。你覺得這公平嗎？</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">參議員，她的職位沒有改變……我不知道她今天人在哪裡，但她仍然在職。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">她不是休假了嗎？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:21</span></div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我不知道，參議員。……我違反了行為準則，這就是我請辭的原因。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">你我都知道她已經不在公司了。我只是要告訴你，這不公平。我想輝達也不會想被說成「MeToo適用於所有人，輝達除外」。就這樣。</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我違反了行為準則，我非常嚴肅看待。是我自己提出辭呈，董事會並沒有要我走。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">那我問你這個。一名迷人的中國女商人，比你小20歲，買了價值數十億美元的輝達晶片和技術，輝達在這些晶片上賺75%的利潤率。她用這些技術經營資料中心，主要客戶是被美國國防部列為中國軍方企業的公司。除此之外，她還想跟你上床。這些都沒有引起任何警訊？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:22</span></div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我們和Megaspeed的往來，從來沒有出現過任何警訊。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">中國共產黨有非常精密的情報機構。你身為或許是人類史上最頂尖的晶片設計公司負責人，一定是首要目標，不是嗎？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:23</span></div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">參議員，我去中國已經25年了，我們一開始是一家電玩公司。……現在我很清楚，輝達是一家重要的公司，也牽涉地緣政治。我應該要更小心。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">這部吸血鬼電影我看過了，你大概也看過。中國情報機構有時會透過中間人，他們不會派一個人來跟你說：「我想當你最好的朋友，我是中國間諜。」不是這樣運作的，對吧？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:24</span></div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">這些都沒有引起我的警覺，我不認為她是間諜。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">你有讓公司的安全團隊審查她嗎？</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我不知道有沒有人審查過她。</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">先生，你想要這麼天真嗎？我沒有不尊重的意思，但你覺得貓王還活著嗎？</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我25年前開始去中國的時候，輝達還在做電玩……</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">你覺得晚上出發，就能登陸太陽嗎？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:25</span></div>
+    <div class="msg k cont">
+      <div class="avatar-gap"></div>
+      <div class="body"><div class="bubble">說真的，你有沒有拿起電話，打給和你是朋友的商務部長盧特尼克，問他：「你知不知道Megaspeed的事？」你有這麼做嗎？</div></div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">參議員，你剛剛的問題是什麼？</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">喔，我想你聽到我的問題了。</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我只是……你是問哪一個問題？</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">我快問完了。主席，你剛才讓提里斯參議員講了老半天。最後一題。除此之外，你還讓黃樂在無人監督的情況下使用你的手機和電腦，對吧？</div>
+      </div>
+    </div>
+    <div class="tick" role="separator"><span>影片 1:26</span></div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我沒有，參議員。不過，我需要更小心……</div>
+      </div>
+    </div>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">第一條線索是什麼，福爾摩斯？我沒有不尊重的意思，但我實在很難相信。你這麼聰明，怎麼可能完全沒起疑？</div>
+      </div>
+    </div>
+    <div class="msg h">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">黃仁勳</span></div>
+        <div class="bubble">我去中國已經25年了……這些年來，我早該改掉自己的習慣。</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="chunk">發言依聽證會影片翻譯，略去口吃、重複與無法辨識的字句，以「……」標示</span><span class="sep">｜</span><span class="chunk">資料來源：美國參議院銀行委員會聽證會影片（《華爾街日報》YouTube）</span><span class="sep">｜</span><span class="chunk">畫面：美國參議院直播</span>
+  </footer>
+
+</div>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const desktopButton = document.getElementById("desktopButton");
+  const mobileButton = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    desktopButton.classList.toggle("active", desktop);
+    mobileButton.classList.toggle("active", !desktop);
+    desktopButton.setAttribute("aria-pressed", String(desktop));
+    mobileButton.setAttribute("aria-pressed", String(!desktop));
+  };
+  desktopButton.addEventListener("click", () => setMode("desktop"));
+  mobileButton.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| 「這都沒引起警訊？」甘迺迪 vs. 黃仁勳 | 黃仁勳參院聽證會：共和黨籍參議員甘迺迪6分半質詢完整對話框，雙方頭像，依聽證會影片翻譯。桌機實測3,796px，建議iframe高度3,896px；手機於框內捲動。 | 2026-12-04 | [`2026/12-huang-kennedy-hearing-dialogue.html`](./2026/12-huang-kennedy-hearing-dialogue.html) |
 | 一審重判到二審逆轉無罪：Lawsnote案判什麼？ | 纏訟5年逆轉勝！Lawsnote遭法源控侵權二審改判無罪：一審與二審結果並列對照，拆解著作權法、刑法第359條與公平交易法第25條三條法律界線。桌機實測1,132px，建議iframe高度1,232px；手機於框內捲動。 | 2026-12-03 | [`2026/12-lawsnote-verdict-reversal.html`](./2026/12-lawsnote-verdict-reversal.html) |
 | 巴菲特96年傳奇人生與商戰節點 | 再見了巴菲特：1930至2026年15個關鍵時刻，搭配8張統一手繪彩色素描圖。桌機實測5,883px，建議iframe高度5,983px；手機於框內捲動。 | 2026-12-02 | [`2026/12-warren-buffett-timeline.html`](./2026/12-warren-buffett-timeline.html) |
 | 發現不明扣款，現在該做什麼？ | 全支付、街口、LINE Pay與LINE Pay Money互動分流卡，選扣款來源查看官方客服、深夜通報與處理步驟。手機於框內捲動。 | 2026-11-23 | [`2026/11-mobile-payment-fraud-guide.html`](./2026/11-mobile-payment-fraud-guide.html) |
