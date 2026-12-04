@@ -86,7 +86,6 @@
     gap: 12px;
     margin-bottom: 14px;
   }
-  .msg.adj { margin-top: -8px; }
   .avatar-gap { flex: 0 0 64px; width: 64px; }
   .msg.h { flex-direction: row-reverse; }
   .avatar {
@@ -131,19 +130,33 @@
     border-radius: 8px 0 8px 8px;
   }
 
-  /* 分鐘標記 */
-  .tick {
+  /* 段落標籤：聊天 App 日期膠囊樣式 */
+  .chapter {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 6px 0 14px;
+    justify-content: center;
+    margin: 12px 0 20px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .chapter span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 5px 18px;
+    background: var(--paper-3);
+    border: 1px solid var(--warm-300);
+    border-radius: 999px;
+    color: var(--bn-navy);
+    letter-spacing: 0.04em;
+  }
+  .chapter b {
     font-family: "Inter", "Noto Sans TC", sans-serif;
     font-feature-settings: 'tnum' 1;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--cool-600);
+    font-weight: 700;
+    color: var(--bn-orange);
   }
-  .tick::before, .tick::after { content: ""; flex: 1; height: 1px; background: var(--warm-300); }
+  .msg.cont { margin-top: -8px; }
 
   /* Footer */
   footer {
@@ -196,7 +209,7 @@
     .avatar-gap { flex-basis: 52px; width: 52px; }
     .body { max-width: calc(100% - 62px); }
     .bubble { padding: 9px 14px; font-size: 17px; }
-    .tick { margin: 4px 0 12px; }
+    .chapter { margin: 10px 0 16px; }
   }
   @media (max-width: 640px) {
     body { padding: 16px 10px; }
@@ -214,7 +227,7 @@
   </header>
 
   <main class="chat">
-    <div class="tick" role="separator"><span>影片 1:18</span></div>
+    <h2 class="chapter"><span><b>1</b>婚外情與MeToo</span></h2>
     <div class="msg k">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -222,7 +235,6 @@
         <div class="bubble">黃先生，我試著理解你。你打造了一家了不起的公司，而且是一家美國公司，我為此感到驕傲。但我今天早上醒來，看到電視在報你昨晚和幾位AI圈同行拿這整件事開玩笑。</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:19</span></div>
     <div class="msg k cont">
       <div class="avatar-gap"></div>
       <div class="body"><div class="bubble">這讓你覺得好笑嗎？</div></div>
@@ -241,7 +253,6 @@
         <div class="bubble">是事實。你的公關人員可以把電視片段給你看。我對你的私德沒興趣，我們都認識一些人，出軌出得像放春假的兔子一樣。但這件事我得問你。</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:20</span></div>
     <div class="msg k cont">
       <div class="avatar-gap"></div>
       <div class="body"><div class="bubble">你是否和公司一名資深員工發生過婚外情？</div></div>
@@ -274,7 +285,6 @@
         <div class="bubble">她不是休假了嗎？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:21</span></div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -296,6 +306,7 @@
         <div class="bubble">我違反了行為準則，我非常嚴肅看待。是我自己提出辭呈，董事會並沒有要我走。</div>
       </div>
     </div>
+    <h2 class="chapter"><span><b>2</b>中國女商人與警訊</span></h2>
     <div class="msg k">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -303,7 +314,6 @@
         <div class="bubble">那我問你這個。一名迷人的中國女商人，比你小20歲，買了價值數十億美元的輝達晶片和技術，輝達在這些晶片上賺75%的利潤率。她用這些技術經營資料中心，主要客戶是被美國國防部列為中國軍方企業的公司。除此之外，她還想跟你上床。這些都沒有引起任何警訊？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:22</span></div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -318,7 +328,6 @@
         <div class="bubble">中國共產黨有非常精密的情報機構。你身為或許是人類史上最頂尖的晶片設計公司負責人，一定是首要目標，不是嗎？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:23</span></div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -333,7 +342,6 @@
         <div class="bubble">這部吸血鬼電影我看過了，你大概也看過。中國情報機構有時會透過中間人，他們不會派一個人來跟你說：「我想當你最好的朋友，我是中國間諜。」不是這樣運作的，對吧？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:24</span></div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -376,10 +384,13 @@
         <div class="bubble">你覺得晚上出發，就能登陸太陽嗎？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:25</span></div>
-    <div class="msg k cont">
-      <div class="avatar-gap"></div>
-      <div class="body"><div class="bubble">說真的，你有沒有拿起電話，打給和你是朋友的商務部長盧特尼克，問他：「你知不知道Megaspeed的事？」你有這麼做嗎？</div></div>
+    <h2 class="chapter"><span><b>3</b>打給盧特尼克了嗎</span></h2>
+    <div class="msg k">
+      <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
+      <div class="body">
+        <div class="meta"><span class="who">甘迺迪</span></div>
+        <div class="bubble">說真的，你有沒有拿起電話，打給和你是朋友的商務部長盧特尼克，問他：「你知不知道Megaspeed的事？」你有這麼做嗎？</div>
+      </div>
     </div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
@@ -402,6 +413,7 @@
         <div class="bubble">我只是……你是問哪一個問題？</div>
       </div>
     </div>
+    <h2 class="chapter"><span><b>4</b>手機和電腦</span></h2>
     <div class="msg k">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-kennedy.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -409,7 +421,6 @@
         <div class="bubble">我快問完了。主席，你剛才讓提里斯參議員講了老半天。最後一題。除此之外，你還讓黃樂在無人監督的情況下使用你的手機和電腦，對吧？</div>
       </div>
     </div>
-    <div class="tick" role="separator"><span>影片 1:26</span></div>
     <div class="msg h">
       <img class="avatar" src="12-huang-kennedy-hearing-avatar-huang.jpg" alt="" width="64" height="64">
       <div class="body">
@@ -434,7 +445,7 @@
   </main>
 
   <footer>
-    <span class="chunk">發言依聽證會影片翻譯，略去口吃、重複與無法辨識的字句，以「……」標示</span><span class="sep">｜</span><span class="chunk">資料來源：美國參議院銀行委員會聽證會影片（《華爾街日報》YouTube）</span><span class="sep">｜</span><span class="chunk">畫面：美國參議院直播</span>
+    <span class="chunk">發言依聽證會影片翻譯，略去口吃、重複與無法辨識的字句，以「……」標示</span><span class="sep">｜</span><span class="chunk">資料來源：美國參議院銀行委員會聽證會影片（《華爾街日報》YouTube，1小時18分至1小時26分）</span><span class="sep">｜</span><span class="chunk">畫面：美國參議院直播</span>
   </footer>
 
 </div>
