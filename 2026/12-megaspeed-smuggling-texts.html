@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>起訴書引述的簡訊 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --orange: #FF6B1A;
+    --navy: #0F1A2E;
+    --black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --font-sans-tc: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    --font-sans-en: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--black);
+    font-family: var(--font-sans-tc);
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 24px 16px;
+    text-wrap: pretty;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  /* Header */
+  header { padding: 8px 4px 20px; }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-wrap: balance;
+  }
+  .deck {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--cool-600);
+    text-wrap: balance;
+  }
+
+  /* Conversation blocks */
+  .block {
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    padding: 20px 24px 24px;
+    margin-bottom: 16px;
+  }
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--orange);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .date {
+    font-family: var(--font-sans-tc);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+    white-space: nowrap;
+  }
+  .source {
+    font-size: 14px;
+    color: var(--cool-600);
+    white-space: nowrap;
+  }
+
+  .row { display: flex; flex-direction: column; margin-bottom: 12px; }
+  .row:last-child { margin-bottom: 0; }
+  .row.liao { align-items: flex-end; }
+  .row.shao { align-items: flex-start; }
+  .name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--cool-600);
+    margin-bottom: 4px;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .bubble {
+    max-width: 78%;
+    padding: 10px 16px;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .liao .bubble {
+    background: var(--navy);
+    color: var(--paper);
+    border-radius: 16px 16px 0 16px;
+  }
+  .shao .bubble {
+    background: var(--paper-3);
+    color: var(--black);
+    border: 1px solid var(--warm-300);
+    border-radius: 16px 16px 16px 0;
+  }
+  .bubble.emoji-only { font-size: 28px; line-height: 1.4; padding: 6px 18px; }
+  .emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  /* Narration line (not a bubble) */
+  .note {
+    margin: 4px auto 12px;
+    max-width: 82%;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cool-600);
+  }
+  .note:last-child { margin-bottom: 0; }
+
+  /* Forwarded report card */
+  .fwd {
+    max-width: 78%;
+    background: var(--paper-2);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    padding: 12px 16px 14px;
+    border-left: 4px solid var(--navy);
+  }
+  .fwd-tag {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--cool-600);
+    background: var(--paper-3);
+    border: 1px solid var(--warm-300);
+    border-radius: 0;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .fwd-src {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--cool-600);
+    margin-bottom: 4px;
+  }
+  .fwd-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--black);
+  }
+
+  footer {
+    padding: 8px 4px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cool-600);
+  }
+
+  /* Mobile track (container query is the main track) */
+  @container (max-width: 640px) {
+    header { padding: 4px 2px 16px; }
+    h1 { font-size: 30px; }
+    .deck { font-size: 17px; }
+    .block { padding: 16px 14px 18px; }
+    .block-head { margin-bottom: 14px; }
+    .bubble, .fwd { max-width: 88%; }
+    .note { max-width: 96%; }
+    footer { padding: 4px 2px 0; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 6px; }
+  }
+
+  /* Preview toolbar (editors only, ?preview=1) */
+  .pv-bar {
+    position: fixed; top: 14px; right: 14px; z-index: 9999;
+    display: flex; gap: 6px; padding: 6px;
+    background: var(--navy); border-radius: 8px;
+  }
+  .pv-bar button {
+    font: 600 13px/1 var(--font-sans-tc);
+    padding: 8px 12px; border: 0; border-radius: 0;
+    background: transparent; color: var(--paper); cursor: pointer;
+  }
+  .pv-bar button[aria-pressed="true"] { background: var(--orange); color: var(--black); }
+</style>
+</head>
+<body>
+<div class="wrapper" id="wrapper">
+
+  <header>
+    <h1>起訴書引述的簡訊</h1>
+    <p class="deck">美超微共同創辦人廖益賢與中國籍電子業老闆Shao的對話</p>
+  </header>
+
+  <section class="block">
+    <div class="block-head"><span class="date">2025年4月1日</span><span class="source">美國司法部新聞稿</span></div>
+    <div class="row liao">
+      <div class="name">廖益賢</div>
+      <div class="bubble">非常感謝<span class="emoji">🙏</span>你帶來大生意！</div>
+    </div>
+    <p class="note">廖益賢接著要Shao「加快測試」一家東南亞公司手上已有的伺服器，好追加下單。</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="date">2025年7月</span><span class="source">《美聯社》引述起訴書</span></div>
+    <p class="note">美超微開始接受搭載輝達GPU伺服器的配額訂單。</p>
+    <div class="row liao">
+      <div class="name">廖益賢</div>
+      <div class="bubble">老闆，能快點訂256台嗎？趕快搶下早期市占！</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="date">2025年7月26日</span><span class="source">美國司法部新聞稿</span></div>
+    <div class="row liao">
+      <div class="name">廖益賢</div>
+      <div class="bubble">你要選哪一家公司合作？</div>
+    </div>
+    <p class="note">Shao回覆還沒決定。廖益賢建議他用一家東南亞公司下單，帳面目的地填東南亞某國；另兩國的訂單交給另一名中間人。起訴書指控，這是為了掩蓋伺服器實際要給Megaspeed與中國客戶。</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="date">2025年10月13日</span><span class="source">美國司法部新聞稿</span></div>
+    <div class="row liao">
+      <div class="name">廖益賢</div>
+      <div class="fwd-tag">傳送報導截圖</div>
+      <div class="fwd">
+        <div class="fwd-src">《紐約時報》</div>
+        <div class="fwd-title">〈神秘執行長與數十億美元銷售額：中國在買禁售的輝達晶片嗎？〉</div>
+      </div>
+    </div>
+    <div class="row shao">
+      <div class="name">Shao</div>
+      <div class="bubble emoji-only"><span class="emoji">😭</span></div>
+    </div>
+  </section>
+
+  <footer>資料來源：美國司法部新聞稿、《美聯社》。簡訊內容依英文引述中譯。</footer>
+
+</div>
+
+<script>
+(function () {
+  if (!new URLSearchParams(location.search).has('preview')) return;
+  var wrapper = document.getElementById('wrapper');
+  var bar = document.createElement('div');
+  bar.className = 'pv-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', '預覽模式切換');
+  var modes = [['桌機', '880px'], ['手機', '390px']];
+  var btns = modes.map(function (m, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = m[0];
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      wrapper.style.maxWidth = m[1];
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+    bar.appendChild(b);
+    return b;
+  });
+  document.body.appendChild(bar);
+})();
+</script>
+</body>
+</html>

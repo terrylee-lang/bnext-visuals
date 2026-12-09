@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>起訴書指控的走私路徑 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    color: var(--bn-black);
+    line-height: 1.7;
+    text-wrap: pretty;
+    padding: 24px 16px;
+  }
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  header { padding: 0 4px 20px; }
+  h1, .deck { text-wrap: balance; }
+  h1 {
+    font-size: 28px;
+    line-height: 1.35;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  h1 .em {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--bn-orange);
+  }
+  .deck {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--cool-600);
+  }
+
+  .flow { display: flex; flex-direction: column; align-items: stretch; }
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .card {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--paper-2);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    padding: 16px 14px 18px;
+  }
+  .card.dest { border-top: 4px solid var(--bn-orange); }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bn-black);
+    color: var(--paper);
+    border-radius: 0;
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-feature-settings: "tnum" 1;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stage-name {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .card p { font-size: 15px; line-height: 1.7; }
+
+  .subs { display: flex; align-items: stretch; gap: 16px; }
+  .sub { flex: 1 1 0; min-width: 0; }
+  .sub + .sub { padding-left: 16px; border-left: 1px solid var(--warm-300); }
+  .sub-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 4px;
+    background: var(--paper-3);
+    padding: 2px 8px;
+  }
+
+  .arrow {
+    flex: none;
+    width: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arrow svg { width: 20px; height: 20px; display: block; }
+  .arrow.down { width: auto; height: 32px; }
+  .arrow.down svg { transform: rotate(90deg); }
+
+  footer {
+    margin-top: 20px;
+    padding: 12px 4px 0;
+    border-top: 1px solid var(--warm-300);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cool-600);
+  }
+
+  /* 編輯內部預覽工具列，僅 ?preview=1 時顯示 */
+  .preview-toolbar {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    gap: 2px;
+    padding: 4px;
+    background: var(--bn-navy);
+    border-radius: 8px;
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px;
+    color: var(--paper-3);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+  @container (max-width: 640px) {
+    header { padding-bottom: 16px; }
+    h1 { font-size: 24px; }
+    .row { flex-direction: column; }
+    .card { flex: none; padding: 16px 16px 18px; }
+    .arrow { width: auto; height: 32px; }
+    .arrow svg { transform: rotate(90deg); }
+    .subs { flex-direction: column; gap: 12px; }
+    .sub + .sub { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid var(--warm-300); }
+    .card p { font-size: 16px; }
+    .sub-title { font-size: 15px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper" id="wrapper">
+
+  <header>
+    <h1>起訴書指控的<span class="em">走私路徑</span></h1>
+    <p class="deck">美國司法部2026年12月8日公開的追加起訴書</p>
+  </header>
+
+  <div class="flow">
+    <section class="card">
+      <div class="stage"><span class="num">1</span><span class="stage-name">出資</span></div>
+      <p>中國籍電子業老闆Shao替Megaspeed及其中國客戶出資，採購內含輝達GPU的美超微伺服器。</p>
+    </section>
+
+    <div class="arrow down" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 4l6 6-6 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="square"/></svg>
+    </div>
+
+    <section class="card">
+      <div class="stage"><span class="num">2</span><span class="stage-name">換手下單</span></div>
+      <div class="subs">
+      <div class="sub">
+        <div class="sub-title">第一招：日本公司代下單</div>
+        <p>Megaspeed過不了美超微合規審查，改由一家日本公司代下單，訂購逾1,000台。</p>
+      </div>
+      <div class="sub">
+        <div class="sub-title">第二招：凍結後改走東南亞</div>
+        <p>2025年2月底美超微凍結與Megaspeed往來後，改用一家東南亞公司下單，帳面目的地填東南亞某國；另兩國的訂單交給另一名中間人。</p>
+      </div>
+      </div>
+    </section>
+
+    <div class="arrow down" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 4l6 6-6 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="square"/></svg>
+    </div>
+
+    <div class="row">
+    <section class="card">
+      <div class="stage"><span class="num">3</span><span class="stage-name">應付稽查</span></div>
+      <p>在美超微指定的存放地點擺「假伺服器」，也就是不能運作的實體複製品。</p>
+    </section>
+
+    <div class="arrow" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 4l6 6-6 6" stroke="#1A1A1A" stroke-width="2" stroke-linecap="square"/></svg>
+    </div>
+
+    <section class="card dest">
+      <div class="stage"><span class="num">4</span><span class="stage-name">真貨流向</span></div>
+      <p>伺服器早已運往中國，客戶含與中國軍方有關的科技集團。</p>
+    </section>
+    </div>
+  </div>
+
+  <footer>資料來源：美國司法部新聞稿、《美聯社》</footer>
+
+</div>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const desktopButton = document.getElementById("desktopButton");
+  const mobileButton = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    desktopButton.classList.toggle("active", desktop);
+    mobileButton.classList.toggle("active", !desktop);
+    desktopButton.setAttribute("aria-pressed", String(desktop));
+    mobileButton.setAttribute("aria-pressed", String(!desktop));
+  };
+  desktopButton.addEventListener("click", () => setMode("desktop"));
+  mobileButton.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+</body>
+</html>
