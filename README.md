@@ -10,6 +10,7 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| Muse 技能挑選器 | 教學文「MESE新手大補帖」：15個新手適用技能依類別篩選，可複製GitHub連結貼給Muse安裝，5個實測技能可展開實測結果。桌機實測1,333px，建議iframe高度1,433px；手機於框內捲動。 | 2026-12-10 | [`2026/12-muse-skill-picker.html`](./2026/12-muse-skill-picker.html) |
 | 起訴書指控的走私路徑 | 美起訴書揭走私手法！中企老闆替Megaspeed買美超微伺服器，轉運輝達晶片赴中：追加起訴書指控的四階段路徑（出資、換手下單、假伺服器應付稽查、真貨流向）。桌機實測662px，建議iframe高度762px；手機於框內捲動。 | 2026-12-09 | [`2026/12-megaspeed-smuggling-route.html`](./2026/12-megaspeed-smuggling-route.html) |
 | 起訴書引述的簡訊 | 同上稿件：美超微共同創辦人廖益賢與Shao的4段簡訊對話重現，依司法部新聞稿與《美聯社》英文引述中譯。桌機實測1,203px，建議iframe高度1,303px；手機於框內捲動。 | 2026-12-09 | [`2026/12-megaspeed-smuggling-texts.html`](./2026/12-megaspeed-smuggling-texts.html) |
 | 「這都沒引起警訊？」甘迺迪 vs. 黃仁勳 | 黃仁勳參院聽證會：共和黨籍參議員甘迺迪6分半質詢完整對話框，雙方頭像，依聽證會影片翻譯。桌機實測3,796px，建議iframe高度3,896px；手機於框內捲動。 | 2026-12-04 | [`2026/12-huang-kennedy-hearing-dialogue.html`](./2026/12-huang-kennedy-hearing-dialogue.html) |

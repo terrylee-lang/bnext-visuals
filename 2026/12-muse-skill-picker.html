@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse 技能挑選器 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --slate-700: #2A3142;
+    --font-tc: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    --font-en: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    padding: 24px 16px 28px;
+    font-family: var(--font-tc);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--bn-black);
+    text-wrap: pretty;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3, .deck { text-wrap: balance; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--bn-black); outline-offset: 2px; }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  /* header */
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--cool-600); line-height: 1.5; }
+  h1 { margin-top: 2px; font-size: 30px; line-height: 1.25; font-weight: 900; letter-spacing: 0.02em; }
+  .deck { margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--slate-700); }
+
+  /* 安裝提示 */
+  .tip {
+    margin-top: 14px;
+    padding: 10px 16px;
+    background: var(--paper-3);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .tip .say {
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--bn-orange);
+  }
+
+  /* 類別篩選：單排 */
+  .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 40px;
+    padding: 4px 16px;
+    background: transparent;
+    border: 1px solid var(--warm-300);
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background 120ms cubic-bezier(.2,.7,.2,1);
+  }
+  .chip:hover { background: var(--paper-3); }
+  .chip[aria-pressed="true"] { background: var(--bn-black); border-color: var(--bn-black); color: var(--paper); font-weight: 700; }
+
+  /* 卡片 */
+  .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+  }
+  .card[hidden] { display: none; }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .name { font-family: var(--font-en); font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; }
+  .tag {
+    flex-shrink: 0;
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    border-radius: 0;
+    margin-top: 1px;
+  }
+  .tag.first { background: var(--bn-orange); color: var(--bn-black); }
+  .tag.second { background: transparent; color: var(--bn-black); border: 1px solid var(--bn-black); line-height: 1.5; }
+  .use { font-size: 15px; line-height: 1.6; }
+  .actions { margin-top: 6px; display: flex; gap: 8px; }
+  .btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 8px;
+    border: 1px solid var(--bn-black);
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--bn-black);
+    background: transparent;
+  }
+  .btn.copy { background: var(--bn-black); color: var(--paper); }
+  .btn.copy:hover { background: var(--slate-700); }
+  .btn.open:hover { background: var(--paper-3); }
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 36px;
+    margin-top: 4px;
+    padding: 4px 0 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--warm-300);
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .toggle .mark { font-family: var(--font-en); font-size: 18px; line-height: 1; }
+  .result { padding: 10px 12px; background: var(--paper-3); border-radius: 8px; }
+  .result[hidden] { display: none; }
+  .result p { font-size: 15px; line-height: 1.7; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--warm-300);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cool-600);
+  }
+  footer .chunk { display: block; }
+
+  /* 編輯內部預覽工具列，僅 ?preview=1 時顯示 */
+  .preview-toolbar {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    gap: 2px;
+    padding: 4px;
+    background: var(--bn-navy);
+    border-radius: 8px;
+    font-family: var(--font-en);
+    box-shadow: 0 2px 8px rgba(15, 26, 46, 0.25);
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px;
+    color: var(--paper-3);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+  /* 中窄欄：兩欄 */
+  @container (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* 手機軌：一欄 */
+  @container (max-width: 640px) {
+    h1 { font-size: 26px; }
+    .deck { font-size: 15px; }
+    .tip { padding: 8px 12px; font-size: 15px; }
+    .chips { margin-top: 12px; gap: 6px; }
+    .chip { padding: 4px 13px; }
+    .grid { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    .card { padding: 10px 12px; gap: 2px; }
+    .actions { margin-top: 4px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper" id="wrapper">
+
+  <header>
+    <div class="kicker">Meta 個人 AI 代理 · 互動配件</div>
+    <h1>Muse 技能挑選器</h1>
+    <p class="deck">15 個新手適用的技能，依類別篩選。</p>
+  </header>
+
+  <div class="tip">複製連結，貼給 Muse，說<span class="say">「幫我安裝這個技能」</span></div>
+
+  <div class="chips" id="catChips" role="group" aria-label="技能類別"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span class="chunk">資料來源：《數位時代》2026年12月10日於Muse實測；技能內容以GitHub最新版為準</span>
+    <span class="chunk">製作：《數位時代》</span>
+  </footer>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</div>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+
+<script>
+(() => {
+  const FIRST = "上班族先裝";
+  const SECOND = "會寫程式再加";
+  const SKILLS = [
+    { cat: "設計", name: "Frontend Design", use: "做網頁或畫面，附避免「AI味」設計的檢查清單", tag: FIRST, url: "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      result: "做出一個測試網頁，深綠搭金黃配色、全頁只用一種字體，避開AI網頁常見的奶油色、陶土色配色。" },
+    { cat: "設計", name: "Theme Factory", use: "10組配色與字體主題，一次統一風格", url: "https://github.com/anthropics/skills/tree/main/skills/theme-factory" },
+    { cat: "設計", name: "Canvas Design", use: "海報、單張視覺設計，輸出PNG或PDF", url: "https://github.com/anthropics/skills/tree/main/skills/canvas-design" },
+    { cat: "設計", name: "Algorithmic Art", use: "用p5.js寫程式生成藝術圖像", url: "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art" },
+    { cat: "文件", name: "DOCX", use: "產出與修改Word文件", tag: FIRST, url: "https://github.com/anthropics/skills/tree/main/skills/docx",
+      result: "原本預期已預裝的Word產生套件，實際執行卻找不到，Muse改用Python的python-docx套件，順利做出一份3段文字的Word檔。" },
+    { cat: "文件", name: "Doc Coauthoring", use: "把粗略想法整理成完整文件的協作流程", url: "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring" },
+    { cat: "文件", name: "XLSX", use: "試算表，含公式與圖表", url: "https://github.com/anthropics/skills/tree/main/skills/xlsx" },
+    { cat: "行銷", name: "Copywriting", use: "寫網頁標題、內文與按鈕文案，附診斷與三問檢查", tag: FIRST, url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting",
+      result: "沒給背景資料時，它先診斷缺了什麼，再提出3個標題、逐一用三個問題檢查後選出1個，並標出還要你補的資訊。" },
+    { cat: "行銷", name: "CRO", use: "轉換率優化，找出頁面或表單沒人申請的原因", url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro" },
+    { cat: "行銷", name: "Emails", use: "設計並撰寫分段寄送的Email序列", url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/emails" },
+    { cat: "行銷", name: "Social", use: "企畫與撰寫社群貼文，自動發文要另接排程工具", url: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/social" },
+    { cat: "開發", name: "Writing Plans", use: "把想做的功能拆成馬上能動手的小任務", tag: SECOND, url: "https://github.com/obra/superpowers/tree/main/skills/writing-plans",
+      result: "把一個修正需求寫成計畫文件，列出會動到哪些檔案，再拆成一個個「先寫測試、再寫程式」的小任務，附上打勾清單。" },
+    { cat: "測試", name: "Systematic Debugging", use: "把程式錯誤追到根本原因", tag: SECOND, url: "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+      result: "給它一段會算錯總價的程式（應該是60，卻算出20），它追出問題出在程式把加總又除以了品項數，遇到空清單還會直接出錯；修正後，測試順利通過。" },
+    { cat: "測試", name: "Test-Driven Development", use: "先寫測試、再寫程式、最後整理", url: "https://github.com/obra/superpowers/tree/main/skills/test-driven-development" },
+    { cat: "測試", name: "Verification Before Completion", use: "說「做完了」之前，先確認證據", url: "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion" }
+  ];
+
+  const CATS = ["全部", "設計", "文件", "行銷", "開發", "測試"];
+  const state = { cat: "全部" };
+  const $ = (id) => document.getElementById(id);
+  const grid = $("grid");
+  const live = $("live");
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  };
+
+  /* 複製：先同步 execCommand（不需 Permissions Policy），再試 Clipboard API，皆失敗才改開 GitHub 頁面 */
+  function copyText(text) {
+    let ok = false;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) return Promise.resolve(true);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => false);
+    }
+    return Promise.resolve(false);
+  }
+
+  function flash(btn, msg, ms) {
+    btn.textContent = msg;
+    live.textContent = msg;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = "複製連結"; }, ms);
+  }
+
+  function onCopy(btn, skill) {
+    copyText(skill.url).then((ok) => {
+      if (ok) { flash(btn, "已複製連結", 1800); return; }
+      const w = window.open(skill.url, "_blank");
+      if (w) { w.opener = null; flash(btn, "已改開 GitHub", 3200); }
+      else { flash(btn, "複製失敗，請按右側", 3200); }
+    });
+  }
+
+  function buildCard(skill, i) {
+    const card = make("article", "card");
+    card.dataset.name = skill.name;
+
+    const head = make("div", "head");
+    head.appendChild(make("h3", "name", skill.name));
+    if (skill.tag) head.appendChild(make("span", "tag " + (skill.tag === FIRST ? "first" : "second"), skill.tag));
+    card.appendChild(head);
+
+    card.appendChild(make("p", "use", skill.use));
+
+    const actions = make("div", "actions");
+    const copy = make("button", "btn copy", "複製連結");
+    copy.type = "button";
+    copy.setAttribute("aria-label", "複製 " + skill.name + " 的 GitHub 連結");
+    copy.addEventListener("click", () => onCopy(copy, skill));
+    const open = make("a", "btn open", "開啟 GitHub");
+    open.href = skill.url;
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+    open.setAttribute("aria-label", "在新分頁開啟 " + skill.name + " 的 GitHub 頁面");
+    actions.appendChild(copy);
+    actions.appendChild(open);
+    card.appendChild(actions);
+
+    if (skill.result) {
+      const rid = "res-" + i;
+      const toggle = make("button", "toggle");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", rid);
+      const label = make("span", null, "看實測結果");
+      const mark = make("span", "mark", "+");
+      mark.setAttribute("aria-hidden", "true");
+      toggle.appendChild(label);
+      toggle.appendChild(mark);
+
+      const res = make("div", "result");
+      res.id = rid;
+      res.hidden = true;
+      res.appendChild(make("p", null, skill.result));
+
+      toggle.addEventListener("click", () => {
+        const opening = res.hidden;
+        res.hidden = !opening;
+        toggle.setAttribute("aria-expanded", String(opening));
+        label.textContent = opening ? "收合實測結果" : "看實測結果";
+        mark.textContent = opening ? "−" : "+";
+      });
+      card.appendChild(toggle);
+      card.appendChild(res);
+    }
+    return card;
+  }
+
+  const cards = SKILLS.map((s, i) => { const c = buildCard(s, i); grid.appendChild(c); return c; });
+
+  const catBox = $("catChips");
+  CATS.forEach((c) => {
+    const b = make("button", "chip", c);
+    b.type = "button";
+    b.dataset.cat = c;
+    catBox.appendChild(b);
+  });
+
+  function apply() {
+    catBox.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+    SKILLS.forEach((s, i) => { cards[i].hidden = !(state.cat === "全部" || s.cat === state.cat); });
+  }
+  catBox.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state.cat = b.dataset.cat; apply();
+  });
+  apply();
+
+  /* 預覽工具列 */
+  if (new URLSearchParams(location.search).has("preview")) {
+    const wrapper = $("wrapper");
+    const toolbar = $("previewToolbar");
+    const d = $("desktopButton");
+    const m = $("mobileButton");
+    toolbar.classList.add("show");
+    const setMode = (mode) => {
+      const desktop = mode === "desktop";
+      wrapper.style.maxWidth = desktop ? "880px" : "390px";
+      d.classList.toggle("active", desktop);
+      m.classList.toggle("active", !desktop);
+      d.setAttribute("aria-pressed", String(desktop));
+      m.setAttribute("aria-pressed", String(!desktop));
+    };
+    d.addEventListener("click", () => setMode("desktop"));
+    m.addEventListener("click", () => setMode("mobile"));
+  }
+})();
+</script>
+</body>
+</html>
