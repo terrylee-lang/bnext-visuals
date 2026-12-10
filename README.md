@@ -10,6 +10,7 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| Muse 提示詞產生器 | 教學文「Muse台灣版提示詞指南」：6組情境加通用模板，選情境、改欄位，即時組出可直接貼給Muse的提示詞，一鍵複製。桌機實測669px，建議iframe高度800px；手機最高807px。 | 2026-12-10 | [`2026/12-muse-prompt-builder.html`](./2026/12-muse-prompt-builder.html) |
 | Muse 技能挑選器 | 教學文「MESE新手大補帖」：15個新手適用技能依類別篩選，可複製GitHub連結貼給Muse安裝，5個實測技能可展開實測結果。桌機實測1,333px，建議iframe高度1,433px；手機於框內捲動。 | 2026-12-10 | [`2026/12-muse-skill-picker.html`](./2026/12-muse-skill-picker.html) |
 | 起訴書指控的走私路徑 | 美起訴書揭走私手法！中企老闆替Megaspeed買美超微伺服器，轉運輝達晶片赴中：追加起訴書指控的四階段路徑（出資、換手下單、假伺服器應付稽查、真貨流向）。桌機實測662px，建議iframe高度762px；手機於框內捲動。 | 2026-12-09 | [`2026/12-megaspeed-smuggling-route.html`](./2026/12-megaspeed-smuggling-route.html) |
 | 起訴書引述的簡訊 | 同上稿件：美超微共同創辦人廖益賢與Shao的4段簡訊對話重現，依司法部新聞稿與《美聯社》英文引述中譯。桌機實測1,203px，建議iframe高度1,303px；手機於框內捲動。 | 2026-12-09 | [`2026/12-megaspeed-smuggling-texts.html`](./2026/12-megaspeed-smuggling-texts.html) |

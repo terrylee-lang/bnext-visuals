@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse提示詞產生器 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --orange: #FF6B1A;
+    --orange-deep: #E55A0F;
+    --orange-soft: #FFE7D6;
+    --navy: #0F1A2E;
+    --ink: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --font-tc: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    --font-en: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body {
+    font-family: var(--font-en);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 16px 16px 20px;
+    text-wrap: pretty;
+  }
+  h1, h2, .deck { text-wrap: balance; }
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+  .chunk { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* header */
+  h1 { font-family: var(--font-tc); font-size: 24px; line-height: 1.3; margin: 0 0 2px; font-weight: 900; letter-spacing: 0.02em; }
+  .deck { font-size: 15px; line-height: 1.7; color: var(--ink); margin: 0 0 12px; }
+
+  /* tabs */
+  .tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--warm-300); }
+  .tab {
+    appearance: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+    background: transparent; color: var(--ink);
+    font: 500 16px/1.4 var(--font-tc);
+    padding: 10px 16px 7px;
+    cursor: pointer; white-space: nowrap;
+    transition: background 120ms cubic-bezier(.2,.7,.2,1);
+  }
+  .tab:hover { background: var(--paper-2); }
+  .tab[aria-selected="true"] { background: var(--paper-3); border-bottom-color: var(--ink); font-weight: 700; }
+  .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+  /* panel */
+  .panel { padding-top: 14px; }
+  .panel[hidden] { display: none; }
+  h2 { font-family: var(--font-tc); font-size: 18px; line-height: 1.5; margin: 0 0 10px; font-weight: 700; letter-spacing: 0.02em; }
+  .tip { font-size: 14px; line-height: 1.6; color: var(--cool-600); margin: -4px 0 10px; }
+
+  /* segmented control（情境一二選一） */
+  .seg { display: flex; width: fit-content; border: 1px solid var(--ink); margin: 0 0 10px; }
+  .seg button {
+    appearance: none; border: 0; border-radius: 0; background: transparent; color: var(--ink);
+    font: 500 15px/1.4 var(--font-tc); padding: 8px 22px; min-width: 112px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--paper-4); font-weight: 700; }
+  .seg button:hover { background: var(--paper-3); }
+  .seg button[aria-pressed="true"]:hover { background: var(--paper-4); }
+  .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+
+  /* card */
+  .card { background: var(--paper-2); border: 1px solid var(--warm-300); border-radius: 8px; padding: 16px 18px; }
+  .card[hidden] { display: none; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; margin-bottom: 14px; }
+  .fields.c2 { grid-template-columns: repeat(2, 1fr); }
+  .fields.n4 { grid-template-columns: repeat(4, 1fr); }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  .field label { font-size: 14px; line-height: 1.5; color: var(--cool-600); margin-bottom: 2px; font-weight: 500; }
+  .field textarea {
+    font: 400 16px/1.6 var(--font-tc);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 0;
+    padding: 7px 12px;
+    resize: none; overflow: hidden;
+    width: 100%; min-height: 42px;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field textarea::placeholder { color: #8A93A0; }
+  .field textarea:hover { border-color: var(--cool-600); }
+  .field textarea:focus { outline: 2px solid var(--ink); outline-offset: -1px; border-color: var(--ink); }
+  .field-note { grid-column: 1 / -1; font-size: 14px; line-height: 1.6; color: var(--ink); margin: -2px 0 0; padding-left: 10px; border-left: 4px solid var(--orange); }
+  .lock { font-size: 14px; line-height: 1.6; color: var(--cool-600); margin: -4px 0 12px; }
+
+  /* preview */
+  .pv-head { font-size: 13px; line-height: 1.5; color: var(--cool-600); margin-bottom: 3px; font-weight: 500; }
+  .preview {
+    background: var(--paper); border: 1px solid var(--warm-300); border-radius: 0;
+    padding: 10px 14px; margin: 0;
+    font: 400 16px/1.75 var(--font-tc);
+    white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    min-height: 56px; color: var(--ink);
+  }
+  .preview .var { background: var(--orange-soft); }
+  .actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .copy {
+    appearance: none; border: 0; border-radius: 0 0 8px 8px;
+    background: var(--orange); color: var(--ink);
+    font: 700 16px/1 var(--font-tc);
+    padding: 14px 24px; min-width: 148px; cursor: pointer;
+    transition: background 120ms cubic-bezier(.2,.7,.2,1);
+  }
+  .copy:hover { background: var(--orange-deep); }
+  .copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .copy.done { background: var(--ink); color: var(--paper); }
+  .restore {
+    appearance: none; border: 0; border-radius: 0; background: transparent;
+    color: var(--cool-600); font: 500 14px/1 var(--font-tc);
+    text-decoration: underline; text-underline-offset: 3px;
+    padding: 14px 10px; cursor: pointer;
+  }
+  .restore:hover { color: var(--ink); }
+  .restore:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+  .status { font-size: 14px; line-height: 1.5; color: var(--cool-600); margin-top: 8px; }
+  .status:empty { display: none; }
+
+  footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--warm-300); font-size: 13px; line-height: 1.6; color: var(--cool-600); }
+  footer strong { color: var(--ink); font-weight: 700; }
+
+  /* 手機（容器寬 640px 以下） */
+  @container (max-width: 640px) {
+    h1 { font-size: 22px; }
+    h2 { font-size: 17px; }
+    .deck { font-size: 14px; margin-bottom: 10px; }
+    .tabs { border-bottom: 0; gap: 4px; }
+    .tab { border: 1px solid var(--warm-300); border-bottom-width: 1px; padding: 5px 9px; font-size: 14px; line-height: 1.5; flex: 0 0 auto; }
+    .tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .panel { padding-top: 10px; }
+    h2 { margin-bottom: 8px; }
+    .preview { font-size: 15px; line-height: 1.7; }
+    footer { margin-top: 8px; padding-top: 8px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; min-width: 0; padding: 8px 10px; }
+    .card { padding: 10px; }
+    .fields, .fields.c2, .fields.n4 { grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 10px; }
+    .field.wide, .field.lg { grid-column: 1 / -1; }
+    .preview { padding: 8px 10px; }
+    .field textarea { padding: 7px 8px; }
+    .copy { flex: 1; padding: 14px 16px; min-width: 0; }
+    .restore { padding: 14px 6px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 10px 16px; }
+  }
+
+  /* 預覽工具列（僅 ?preview=1，編輯內部使用） */
+  .pvbar { position: fixed; top: 14px; right: 14px; z-index: 9999; display: flex; gap: 4px; padding: 4px; background: var(--navy); border: 1px solid var(--navy); }
+  .pvbar button { appearance: none; border: 0; border-radius: 0; background: transparent; color: var(--paper); font: 500 13px/1 var(--font-tc); padding: 8px 12px; cursor: pointer; }
+  .pvbar button[aria-pressed="true"] { background: var(--orange); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrapper" id="wrapper">
+
+  <header>
+    <h1>Muse提示詞產生器</h1>
+    <p class="deck"><span class="chunk">改欄位，</span><span class="chunk">提示詞會跟著變，</span><span class="chunk">按複製貼給Muse。</span></p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="情境選擇" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>
+    <span class="chunk"><strong>《數位時代》</strong></span>　|　<span class="chunk">提示詞取自本文6組情境</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var DATA = [{"tab": "網購比價", "kicker": "情境一", "title": "網購比價，鎖定型號比含運價、設到價提醒", "kind": "std", "blocks": [{"title": "比價", "segs": [{"t": "幫我比較"}, {"f": 0}, {"t": "在momo購物網、PChome 24h購物和蝦皮購物的價格。\n請列成表格：平台、售價、運費、折扣條件、含運總價、商品連結。\n只列現貨，排除預購和二手。型號或規格不完全相同的，另外標註。"}], "fields": [{"label": "商品型號與規格", "value": "華碩Zenbook 14，記憶體32GB、容量1TB", "wide": true, "lg": true}]}, {"title": "到價提醒", "segs": [{"t": "接下來每天查一次這3個平台的含運價，任一平台低於"}, {"f": 0}, {"t": "就通知我，附商品連結。\n追蹤到"}, {"f": 1}, {"t": "為止，期間不要幫我下單。"}], "fields": [{"label": "目標價", "value": "新台幣32,000元", "wide": false, "lg": false}, {"label": "追蹤截止日", "value": "12月31日", "wide": false, "lg": false}]}]}, {"tab": "長榮機票", "kicker": "情境二", "title": "查長榮機票，比含行李的總價", "kind": "std", "blocks": [{"title": "", "segs": [{"t": "幫我查"}, {"f": 0}, {"f": 1}, {"f": 2}, {"t": "的長榮航空來回機票。\n去程希望"}, {"f": 3}, {"t": "出發，回程"}, {"f": 4}, {"t": "出發。\n比較各票種含託運行李的總價，列出航班號碼、起降時間和改退票規定，先不要訂位。"}], "fields": [{"label": "出發與回程日期", "value": "1月22至25日", "wide": false, "lg": false}, {"label": "人數", "value": "1人", "wide": false, "lg": false}, {"label": "航線", "value": "桃園飛東京成田", "wide": false, "lg": true}, {"label": "去程出發時段", "value": "中午前", "wide": false, "lg": false}, {"label": "回程出發時段", "value": "下午", "wide": false, "lg": false}]}]}, {"tab": "Agoda訂房", "kicker": "情境三", "title": "Agoda訂房，比整趟含稅總價", "kind": "std", "blocks": [{"title": "", "segs": [{"t": "幫我在Agoda找"}, {"f": 0}, {"t": "一帶的住宿，"}, {"f": 1}, {"f": 2}, {"t": "，每晚預算"}, {"f": 3}, {"t": "以內。\n列出5間選項：含稅總價、離最近車站步行幾分鐘、評分、免費取消期限、訂房連結。\n依含稅總價由低到高排序，先不要預訂。"}], "fields": [{"label": "地區", "value": "東京上野", "wide": false, "lg": true}, {"label": "入住日期與晚數", "value": "1月22日入住、住3晚", "wide": false, "lg": true}, {"label": "人數", "value": "1人", "wide": false, "lg": false}, {"label": "每晚預算", "value": "新台幣4,000元", "wide": false, "lg": false}]}]}, {"tab": "JR周遊券", "kicker": "情境四", "title": "日本JR周遊券，請Muse上官網走到付款前", "kind": "std", "blocks": [{"title": "", "segs": [{"t": "幫我到JR西日本官網預訂"}, {"f": 0}, {"t": "，"}, {"f": 1}, {"t": "，"}, {"f": 2}, {"t": "開始使用。\n先告訴我總價和要填哪些資料，走到付款頁前就停下來通知我。\n付款由我自己操作，不要輸入任何信用卡資料。"}], "fields": [{"label": "票券名稱", "value": "Kansai WIDE Area Pass", "wide": false, "lg": true}, {"label": "人數", "value": "1位大人", "wide": false, "lg": false}, {"label": "開始使用日", "value": "1月10日", "wide": false, "lg": false}]}], "note": {"field": "開始使用日", "text": "這張券在使用日的1個月前才開賣。"}, "lock": "最後一句「付款由我自己操作，不要輸入任何信用卡資料」固定不開放修改。"}, {"tab": "高鐵追票", "kicker": "情境五", "title": "台灣高鐵追票，說清楚多久查一次、何時停", "kind": "std", "blocks": [{"title": "", "segs": [{"f": 0}, {"t": "從"}, {"f": 1}, {"t": "，我想搭"}, {"f": 2}, {"t": "出發的台灣高鐵。\n先試查一次高鐵官網，確認讀得到剩餘座位再開始追蹤。\n從"}, {"f": 3}, {"t": "起每小時查一次，有位子就通知我班次和訂票連結，查到"}, {"f": 4}, {"t": "停止。\n查詢頁要求驗證時，直接回報給我。"}], "fields": [{"label": "搭乘日期", "value": "12月25日", "wide": false, "lg": false}, {"label": "起訖站", "value": "台北到左營", "wide": false, "lg": false}, {"label": "出發時段", "value": "晚上7點後", "wide": false, "lg": false}, {"label": "開始追蹤日", "value": "12月22日", "wide": false, "lg": false}, {"label": "停止追蹤時間", "value": "12月25日下午5點", "wide": false, "lg": false}]}]}, {"tab": "東京行", "kicker": "情境六", "title": "一次排完東京行，全部放進旅行空間", "kind": "std", "blocks": [{"title": "", "segs": [{"t": "幫我建立一個「東京行」的旅行空間，條件："}, {"f": 0}, {"f": 1}, {"f": 2}, {"t": "。\n1. 查長榮航空桃園飛東京的來回機票，列含託運行李的總價。\n2. 找上野一帶3晚住宿，列含稅總價和免費取消期限。\n3. 查"}, {"f": 3}, {"t": "東京往返京都的新幹線班次與車資。\n4. 把機票、住宿、車資加總，排出每日行程，放進旅行空間。\n全部先列選項，等我確認後再逐項訂。"}], "fields": [{"label": "人數", "value": "1人", "wide": false, "lg": false}, {"label": "旅行日期", "value": "1月22至25日", "wide": false, "lg": false}, {"label": "預算", "value": "總預算新台幣4萬元", "wide": false, "lg": false}, {"label": "新幹線日期", "value": "1月23日", "wide": false, "lg": false}]}]}, {"tab": "自己寫", "kicker": "通用模板", "title": "五行模板，自己寫提示詞", "kind": "tpl", "cols": 2, "blocks": [{"title": "", "fields": [{"label": "任務", "lg": true, "value": "", "ph": "幫我查／比較", "wide": false}, {"label": "條件", "lg": true, "value": "", "ph": "日期、地點、人數、預算、規格", "wide": false}, {"label": "範圍", "lg": true, "value": "", "ph": "只查這幾個平台", "wide": false}, {"label": "輸出", "lg": true, "value": "", "ph": "列成表格，欄位要有", "wide": false}, {"label": "停在哪", "lg": true, "value": "先列選項給我，不要下單", "ph": "先列選項給我，不要下單", "wide": false}]}], "tip": "空白的欄位不會出現在提示詞裡。"}];
+
+  var tabsEl = document.getElementById('tabs');
+  var panelsEl = document.getElementById('panels');
+  var wrapper = document.getElementById('wrapper');
+  var uid = 0;
+  var tabBtns = [];
+  var panels = [];
+  var resizers = [];
+
+  function compose(sc, blk, values) {
+    var out = [], i;
+    if (sc.kind === 'tpl') {
+      for (i = 0; i < blk.fields.length; i++) {
+        var val = values[i];
+        if (val === '') continue;
+        out.push({ t: blk.fields[i].label + '：' });
+        out.push({ t: val, v: true });
+        out.push({ t: '\n' });
+      }
+      if (out.length) out.pop();
+      return out;
+    }
+    for (i = 0; i < blk.segs.length; i++) {
+      var s = blk.segs[i];
+      if (s.t !== undefined) out.push({ t: s.t });
+      else out.push({ t: values[s.f], v: true });
+    }
+    return out;
+  }
+
+  function autosize(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 2) + 'px';
+  }
+
+  function legacyCopy(text, node) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (!ok && node) {
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+    return ok;
+  }
+
+  function copyText(text, node) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text, node)); });
+      } else {
+        resolve(legacyCopy(text, node));
+      }
+    });
+  }
+
+  function buildCard(sc, blk, panel) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    var id = 'c' + (uid++);
+
+    var fieldsEl = document.createElement('div');
+    fieldsEl.className = 'fields' + (sc.cols === 2 ? ' c2' : '') + (blk.fields.length === 4 && !blk.fields.some(function (f) { return f.wide; }) ? ' n4' : '');
+    var inputs = [];
+    blk.fields.forEach(function (f, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'field' + (f.wide ? ' wide' : '') + (f.lg ? ' lg' : '');
+      var lab = document.createElement('label');
+      lab.setAttribute('for', id + '-' + i);
+      lab.textContent = f.label;
+      var ta = document.createElement('textarea');
+      ta.id = id + '-' + i;
+      ta.rows = 1;
+      ta.value = f.value;
+      if (f.ph) ta.placeholder = f.ph;
+      ta.setAttribute('autocomplete', 'off');
+      ta.setAttribute('spellcheck', 'false');
+      ta.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+      ta.addEventListener('input', function () {
+        if (/[\r\n]/.test(ta.value)) ta.value = ta.value.replace(/[\r\n]+/g, ' ');
+        autosize(ta);
+        render();
+      });
+      wrap.appendChild(lab);
+      wrap.appendChild(ta);
+      fieldsEl.appendChild(wrap);
+      if (sc.note && sc.note.field === f.label) {
+        var n = document.createElement('div');
+        n.className = 'field-note';
+        n.textContent = sc.note.text;
+        fieldsEl.appendChild(n);
+      }
+      inputs.push(ta);
+      resizers.push(function () { autosize(ta); });
+    });
+    card.appendChild(fieldsEl);
+
+    if (sc.lock) {
+      var lk = document.createElement('p');
+      lk.className = 'lock';
+      lk.textContent = sc.lock;
+      card.appendChild(lk);
+    }
+
+    var pvh = document.createElement('div');
+    pvh.className = 'pv-head';
+    pvh.id = id + '-h';
+    pvh.textContent = '提示詞預覽';
+    card.appendChild(pvh);
+
+    var pre = document.createElement('div');
+    pre.className = 'preview';
+    pre.setAttribute('role', 'region');
+    pre.setAttribute('aria-labelledby', id + '-h');
+    card.appendChild(pre);
+
+    var actions = document.createElement('div');
+    actions.className = 'actions';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy';
+    btn.textContent = '複製提示詞';
+    var rst = document.createElement('button');
+    rst.type = 'button';
+    rst.className = 'restore';
+    rst.textContent = '還原範例';
+    actions.appendChild(btn);
+    actions.appendChild(rst);
+    card.appendChild(actions);
+
+    var status = document.createElement('div');
+    status.className = 'status';
+    card.appendChild(status);
+    var live = document.createElement('div');
+    live.className = 'sr';
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    card.appendChild(live);
+
+    var current = '';
+    var timer = null;
+
+    function resetFeedback() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      btn.classList.remove('done');
+      btn.textContent = '複製提示詞';
+      status.textContent = '';
+      live.textContent = '';
+    }
+
+    function render() {
+      var values = inputs.map(function (t) { return t.value; });
+      var parts = compose(sc, blk, values);
+      current = parts.map(function (p) { return p.t; }).join('');
+      pre.textContent = '';
+      parts.forEach(function (p) {
+        if (p.v) {
+          var sp = document.createElement('span');
+          sp.className = 'var';
+          sp.textContent = p.t;
+          pre.appendChild(sp);
+        } else {
+          pre.appendChild(document.createTextNode(p.t));
+        }
+      });
+      resetFeedback();
+    }
+
+    rst.addEventListener('click', function () {
+      inputs.forEach(function (t, i) { t.value = blk.fields[i].value; autosize(t); });
+      render();
+    });
+
+    btn.addEventListener('click', function () {
+      var text = current;
+      copyText(text, pre).then(function (ok) {
+        if (timer) clearTimeout(timer);
+        if (ok) {
+          btn.classList.add('done');
+          btn.textContent = '已複製';
+          status.textContent = '';
+          live.textContent = '已複製到剪貼簿';
+        } else {
+          btn.classList.remove('done');
+          btn.textContent = '複製提示詞';
+          status.textContent = '瀏覽器擋下自動複製，已選取預覽文字，請按Ctrl+C（Mac按Cmd+C）。';
+        }
+        timer = setTimeout(resetFeedback, 2500);
+      });
+    });
+
+    render();
+    panel.appendChild(card);
+    return card;
+  }
+
+  DATA.forEach(function (sc, idx) {
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'tab';
+    tab.id = 'tab-' + idx;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'panel-' + idx);
+    tab.textContent = sc.tab;
+    tabsEl.appendChild(tab);
+    tabBtns.push(tab);
+
+    var panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.id = 'panel-' + idx;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + idx);
+    var h = document.createElement('h2');
+    h.textContent = sc.kicker + '｜' + sc.title;
+    panel.appendChild(h);
+    if (sc.tip) {
+      var tp = document.createElement('p');
+      tp.className = 'tip';
+      tp.textContent = sc.tip;
+      panel.appendChild(tp);
+    }
+
+    var seg = null, segBtns = [];
+    if (sc.blocks.length > 1) {
+      seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', '提示詞段落');
+      panel.appendChild(seg);
+    }
+    var cards = sc.blocks.map(function (blk, bi) {
+      var card = buildCard(sc, blk, panel);
+      if (seg) {
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.textContent = blk.title;
+        sb.addEventListener('click', function () { showCard(bi); });
+        seg.appendChild(sb);
+        segBtns.push(sb);
+      }
+      return card;
+    });
+    function showCard(k) {
+      cards.forEach(function (c, i) { c.hidden = i !== k; });
+      segBtns.forEach(function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+      resizeAll();
+    }
+    showCard(0);
+
+    panelsEl.appendChild(panel);
+    panels.push(panel);
+
+    tab.addEventListener('click', function () { select(idx, false); });
+    tab.addEventListener('keydown', function (e) {
+      var n = DATA.length, to = -1;
+      if (e.key === 'ArrowRight') to = (idx + 1) % n;
+      else if (e.key === 'ArrowLeft') to = (idx - 1 + n) % n;
+      else if (e.key === 'Home') to = 0;
+      else if (e.key === 'End') to = n - 1;
+      if (to >= 0) { e.preventDefault(); select(to, true); }
+    });
+  });
+
+  function resizeAll() { resizers.forEach(function (f) { f(); }); }
+
+  function select(i, focus) {
+    tabBtns.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (focus) tabBtns[i].focus();
+    resizeAll();
+  }
+  select(0, false);
+
+  if (window.ResizeObserver) {
+    var lastW = 0;
+    new ResizeObserver(function () {
+      var w = wrapper.clientWidth;
+      if (w !== lastW) { lastW = w; resizeAll(); }
+    }).observe(wrapper);
+  }
+  window.addEventListener('resize', resizeAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeAll);
+
+  if (new URLSearchParams(location.search).has('preview')) {
+    var bar = document.createElement('div');
+    bar.className = 'pvbar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', '預覽模式切換');
+    var b1 = document.createElement('button'); b1.type = 'button'; b1.textContent = '桌機'; b1.setAttribute('aria-pressed', 'true');
+    var b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = '手機'; b2.setAttribute('aria-pressed', 'false');
+    function setMode(w, on, off) {
+      wrapper.style.maxWidth = w;
+      on.setAttribute('aria-pressed', 'true');
+      off.setAttribute('aria-pressed', 'false');
+      setTimeout(resizeAll, 300);
+    }
+    b1.addEventListener('click', function () { setMode('880px', b1, b2); });
+    b2.addEventListener('click', function () { setMode('390px', b2, b1); });
+    bar.appendChild(b1); bar.appendChild(b2);
+    document.body.appendChild(bar);
+  }
+})();
+</script>
+</body>
+</html>
