@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「L20D」名稱比對 ｜ 數位時代</title>
+<meta name="description" content="阿里相關選卡紀錄裡的「NVIDIA L20D」後面補了8個空格，長度與輝達驅動程式裡的「NVIDIA B300 SXM6 AC」完全相同。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-orange-deep: #E55A0F;
+    --bn-orange-soft: #FFE7D6;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --cool-400: #8A93A0;
+    --slate-700: #2A3142;
+    --alert-red: #E63946;
+    --tech-cyan: #3DB5C6;
+    --hairline: rgba(15, 26, 46, 0.12);
+    --num: "Inter", "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    padding: 24px 14px;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    text-wrap: pretty;
+  }
+  h1, h2, h3, .deck { text-wrap: balance; }
+  a { color: inherit; }
+  .num { font-family: var(--num); font-feature-settings: 'tnum' 1; }
+  .nw { white-space: nowrap; }
+
+  .wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+  header { padding: 32px 36px 26px; border-bottom: 3px solid var(--bn-black); }
+  .kicker {
+    margin-bottom: 10px;
+    color: var(--bn-orange-deep);
+    font-family: var(--num);
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: 0.02em; font-weight: 900; }
+  h1 .underline {
+    text-decoration: underline; text-decoration-thickness: 4px;
+    text-underline-offset: 7px; text-decoration-color: var(--bn-orange);
+  }
+  .deck { max-width: 740px; margin: 0; color: var(--cool-600); font-size: 16px; line-height: 1.8; }
+
+  .section { padding: 26px 36px 8px; }
+  .section-title {
+    margin-bottom: 4px; color: var(--cool-600);
+    font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  }
+  h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: 0.02em; }
+
+  .note {
+    margin: 18px 36px 28px; padding: 14px 18px;
+    background: var(--paper-3); border-left: 4px solid var(--bn-orange);
+    color: var(--cool-600); font-size: 14px; line-height: 1.75;
+  }
+  .note strong { color: var(--bn-black); }
+  .note ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .note li { margin: 3px 0; }
+
+  footer {
+    padding: 18px 36px 20px;
+    background: var(--bn-navy); color: var(--paper);
+    font-size: 13px; line-height: 1.75;
+  }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
+  footer .made { margin-top: 4px; color: var(--paper-4); }
+
+  .preview-toolbar {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 9999;
+    gap: 2px; padding: 4px; background: var(--bn-navy); border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-family: var(--num);
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px; color: var(--paper-4); background: transparent; border: 0; border-radius: 0;
+    cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+
+  .section { padding-bottom: 28px; }
+  .byte-row { margin-bottom: 22px; }
+  .byte-label { margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .byte-label small { display: block; color: var(--cool-600); font-size: 13.5px; font-weight: 400; }
+  .cells { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 3px; container-type: inline-size; }
+  .cell {
+    display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.25;
+    background: var(--paper-3); border: 1px solid var(--warm-300); border-radius: 0;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500;
+    font-size: clamp(13px, 3.6cqw, 22px); line-height: 1; color: var(--bn-black);
+  }
+  .cell.sp { background: var(--paper); border-style: dotted; }
+  .cell.pad { background: var(--bn-orange-soft); border: 1px dashed var(--bn-orange); }
+  .brace { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
+  .brace > div { border-top: 2px solid var(--bn-black); padding-top: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.4; text-align: center; font-family: var(--num); }
+  .brace .b-all { grid-column: 1 / span 19; }
+  .brace .b-name { grid-column: 1 / span 11; }
+  .brace .b-pad { grid-column: 12 / span 8; border-top-color: var(--bn-orange); color: var(--bn-orange-deep); }
+  .gloss { margin: 4px 0 6px; padding: 12px 16px; background: var(--paper-2); border: 1px solid var(--warm-300); border-radius: 8px; font-size: 14.5px; color: var(--cool-600); line-height: 1.75; }
+  .gloss strong { color: var(--bn-black); }
+
+  .stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 4px; border: 1px solid var(--warm-300); border-radius: 8px; overflow: hidden; }
+  .stat { padding: 14px 16px; border-right: 1px solid var(--warm-300); background: var(--paper); }
+  .stat:last-child { border-right: 0; }
+  .stat .big { font-family: var(--num); font-feature-settings: 'tnum' 1; font-size: 30px; font-weight: 800; line-height: 1.2; }
+  .stat .big small { font-family: "Noto Sans TC", sans-serif; font-size: 15px; font-weight: 700; margin-left: 3px; }
+  .stat .lbl { margin-top: 2px; color: var(--cool-600); font-size: 13.5px; line-height: 1.6; }
+
+  .vs { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: stretch; margin: 4px 0 14px; }
+  .field { padding: 14px 16px; background: var(--paper-2); border: 1px solid var(--warm-300); border-radius: 8px; }
+  .fname { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13.5px; color: var(--cool-600); word-break: break-all; }
+  .fval { margin: 2px 0; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 26px; font-weight: 500; line-height: 1.4; }
+  .fmean { font-size: 15px; font-weight: 700; line-height: 1.55; }
+  .fmean small { display: block; font-weight: 400; color: var(--cool-600); font-size: 13.5px; }
+  .neq { display: flex; align-items: center; justify-content: center; font-family: var(--num); font-size: 26px; font-weight: 800; color: var(--bn-black); }
+  .cc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--warm-300); border-radius: 8px; overflow: hidden; }
+  .cc > div { padding: 14px 16px; }
+  .cc > div + div { border-left: 1px solid var(--warm-300); background: var(--paper-2); }
+  .cc .k { color: var(--cool-600); font-size: 13.5px; line-height: 1.55; }
+  .cc .v { font-family: var(--num); font-feature-settings: 'tnum' 1; font-size: 32px; font-weight: 800; line-height: 1.25; }
+  .cc .s { color: var(--cool-600); font-size: 13.5px; line-height: 1.55; }
+
+  @container (max-width: 640px) {
+    .vs { grid-template-columns: minmax(0, 1fr); }
+    .neq { padding: 4px 0; }
+    .stat { padding: 12px 10px; }
+    .stat .big { font-size: 24px; }
+    .stat .big small { font-size: 13px; }
+    .stat .lbl { font-size: 12.5px; }
+    .brace > div { font-size: 12px; }
+    .cc .v { font-size: 26px; }
+    .fval { font-size: 22px; }
+  }
+
+  @container (max-width: 640px) {
+
+    header { padding: 24px 20px 20px; }
+    h1 { font-size: 24px; }
+    .deck { font-size: 15px; }
+    .section { padding: 22px 20px 6px; }
+    h2 { font-size: 19px; }
+    .note { margin: 16px 20px 22px; font-size: 13.5px; }
+    footer { padding: 16px 20px 18px; }
+  }
+  @media (max-width: 640px) { body { padding: 12px 6px; } }
+</style>
+</head>
+<body>
+<main class="wrapper" id="wrapper">
+  <header>
+    <div class="kicker">名稱比對 · L20D</div>
+    <h1>「L20D」這個名字，用空格補到<span class="underline">和B300一樣長</span></h1>
+    <p class="deck">驅動程式的名稱表裡沒有L20D，而這個名字後面補了8個空格，長度剛好等於B300的正式名稱。</p>
+  </header>
+
+  <section class="section">
+    <div class="section-title">FIGURE 01 · 名稱比對</div>
+    <h2>兩個名字，剛好一樣長</h2>
+
+    <div class="byte-row">
+      <div class="byte-label">輝達驅動程式裡的正式型號名稱<small>「NVIDIA B300 SXM6 AC」</small></div>
+      <div class="cells" aria-label="NVIDIA B300 SXM6 AC，共19位元組"><span class="cell">N</span><span class="cell">V</span><span class="cell">I</span><span class="cell">D</span><span class="cell">I</span><span class="cell">A</span><span class="cell sp"></span><span class="cell">B</span><span class="cell">3</span><span class="cell">0</span><span class="cell">0</span><span class="cell sp"></span><span class="cell">S</span><span class="cell">X</span><span class="cell">M</span><span class="cell">6</span><span class="cell sp"></span><span class="cell">A</span><span class="cell">C</span></div>
+      <div class="brace"><div class="b-all">共19位元組</div></div>
+    </div>
+
+    <div class="byte-row">
+      <div class="byte-label">阿里相關選卡紀錄裡的名稱<small>「NVIDIA L20D」後面接8個空格</small></div>
+      <div class="cells" aria-label="NVIDIA L20D 後接8個空格，共19位元組"><span class="cell">N</span><span class="cell">V</span><span class="cell">I</span><span class="cell">D</span><span class="cell">I</span><span class="cell">A</span><span class="cell sp"></span><span class="cell">L</span><span class="cell">2</span><span class="cell">0</span><span class="cell">D</span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span><span class="cell pad"></span></div>
+      <div class="brace"><div class="b-name">11位元組</div><div class="b-pad">補上8個空格</div></div>
+    </div>
+
+    <div class="gloss"><strong>位元組怎麼看：</strong>可以先理解成「字元占幾格」，英文字母、數字、空格各占1格。補了空格之後，L20D的長度和B300的正式名稱完全相同，都是19格。</div>
+  </section>
+
+  <footer>
+    <div>資料來源：<a href="https://unemploymentlabs.com/checkpoint-forensics-2" target="_blank" rel="noopener noreferrer">Unemployment Labs〈Checkpoint Forensics 2〉（Will DePue，2026年12月12日）</a></div>
+    <div class="made"><strong>《數位時代》製作</strong>　｜　製圖：2026年12月14日</div>
+  </footer>
+</main>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const d = document.getElementById("desktopButton");
+  const m = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    d.classList.toggle("active", desktop);
+    m.classList.toggle("active", !desktop);
+    d.setAttribute("aria-pressed", String(desktop));
+    m.setAttribute("aria-pressed", String(!desktop));
+  };
+  d.addEventListener("click", () => setMode("desktop"));
+  m.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+
+</body>
+</html>

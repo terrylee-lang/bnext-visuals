@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每顆Blackwell GPU的硬體成本：美國對上中國境內 ｜ 數位時代</title>
+<meta name="description" content="比較Blackwell GPU在美國的中位數硬體成本與中國境內的推估值，單位美元，含網路與儲存設備，未稅。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-orange-deep: #E55A0F;
+    --bn-orange-soft: #FFE7D6;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --cool-400: #8A93A0;
+    --slate-700: #2A3142;
+    --alert-red: #E63946;
+    --tech-cyan: #3DB5C6;
+    --hairline: rgba(15, 26, 46, 0.12);
+    --num: "Inter", "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    padding: 24px 14px;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    text-wrap: pretty;
+  }
+  h1, h2, h3, .deck { text-wrap: balance; }
+  a { color: inherit; }
+  .num { font-family: var(--num); font-feature-settings: 'tnum' 1; }
+  .nw { white-space: nowrap; }
+
+  .wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+  header { padding: 32px 36px 26px; border-bottom: 3px solid var(--bn-black); }
+  .kicker {
+    margin-bottom: 10px;
+    color: var(--bn-orange-deep);
+    font-family: var(--num);
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: 0.02em; font-weight: 900; }
+  h1 .underline {
+    text-decoration: underline; text-decoration-thickness: 4px;
+    text-underline-offset: 7px; text-decoration-color: var(--bn-orange);
+  }
+  .deck { max-width: 740px; margin: 0; color: var(--cool-600); font-size: 16px; line-height: 1.8; }
+
+  .section { padding: 26px 36px 8px; }
+  .section-title {
+    margin-bottom: 4px; color: var(--cool-600);
+    font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  }
+  h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: 0.02em; }
+
+  .note {
+    margin: 18px 36px 28px; padding: 14px 18px;
+    background: var(--paper-3); border-left: 4px solid var(--bn-orange);
+    color: var(--cool-600); font-size: 14px; line-height: 1.75;
+  }
+  .note strong { color: var(--bn-black); }
+  .note ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .note li { margin: 3px 0; }
+
+  footer {
+    padding: 18px 36px 20px;
+    background: var(--bn-navy); color: var(--paper);
+    font-size: 13px; line-height: 1.75;
+  }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
+  footer .made { margin-top: 4px; color: var(--paper-4); }
+
+  .preview-toolbar {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 9999;
+    gap: 2px; padding: 4px; background: var(--bn-navy); border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-family: var(--num);
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px; color: var(--paper-4); background: transparent; border: 0; border-radius: 0;
+    cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+
+  .keys { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 14px 36px; background: var(--paper-3); border-bottom: 1px solid var(--warm-300); font-size: 14px; color: var(--cool-600); }
+  .keys .k { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { display: inline-block; width: 28px; height: 14px; border: 1px solid var(--cool-600); }
+  .sw.us2 { display: inline-flex; padding: 0; border: 0; }
+  .sw.us2 i { display: block; width: 18px; height: 14px; background: var(--cool-600); border: 1px solid var(--cool-600); }
+  .sw.us2 b { display: block; width: 14px; height: 14px; background: var(--paper-4); border: 1px solid var(--cool-600); border-left: 0; }
+  .sw.cn { background: var(--bn-orange); border-color: var(--bn-orange-deep); }
+
+  .group { padding-bottom: 14px; }
+  h2 .gloss { display: block; margin-top: 2px; color: var(--cool-600); font-size: 14px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.6; }
+  .axis-top, .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .row { margin-bottom: 12px; }
+  .rl { grid-row: 1 / span 2; align-self: start; padding-top: 6px; }
+  .ntd { grid-column: 2; margin-top: -2px; color: var(--cool-600); font-size: 13.5px; line-height: 1.5; }
+  .rl { display: flex; flex-direction: column; line-height: 1.45; }
+  .rl strong { font-size: 16px; font-weight: 800; }
+  .rl span { color: var(--cool-600); font-size: 13.5px; }
+  .track { position: relative; height: 44px; }
+  .track i { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--warm-300); }
+  .bar { position: absolute; top: 6px; height: 32px; }
+  .bar.us-lo { left: 0; background: var(--cool-600); }
+  .bar.us-hi { background: var(--paper-4); border: 1px solid var(--cool-600); border-left: 0; }
+  .bar.cn { left: 0; background: var(--bn-orange); }
+  .val { font-size: 16px; font-weight: 700; line-height: 32px; white-space: nowrap; }
+  .val.out { position: absolute; top: 6px; color: var(--bn-black); }
+  .val.in { display: block; text-align: right; padding-right: 10px; color: var(--bn-black); font-weight: 800; }
+  .axis-top { margin: 4px 0 4px; }
+  .ticks { position: relative; height: 20px; }
+  .ticks span { position: absolute; transform: translateX(-50%); font-family: var(--num); font-size: 12.5px; color: var(--cool-600); white-space: nowrap; }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .unit { font-size: 12.5px; color: var(--cool-600); font-family: var(--num); }
+  .extra { margin-top: 6px; padding: 10px 14px; border: 1px dashed var(--cool-400); border-radius: 8px; color: var(--cool-600); font-size: 14px; line-height: 1.7; }
+  .extra strong { color: var(--bn-black); font-weight: 800; }
+  .etag { display: inline-block; margin-right: 8px; padding: 0 8px; border: 1px solid var(--cool-600); font-size: 12.5px; font-weight: 700; color: var(--cool-600); }
+
+  @container (max-width: 640px) {
+    .keys { padding: 12px 20px; }
+    .axis-top, .row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    .rl { grid-row: auto; padding-top: 0; flex-direction: row; align-items: baseline; gap: 8px; }
+    .ntd { grid-column: 1; margin-top: 0; }
+    .row { margin-bottom: 10px; }
+    .val { font-size: 15px; }
+    .val.out { white-space: normal; width: 5.5em; line-height: 1.35; top: 3px; }
+  }
+
+  @container (max-width: 640px) {
+
+    header { padding: 24px 20px 20px; }
+    h1 { font-size: 24px; }
+    .deck { font-size: 15px; }
+    .section { padding: 22px 20px 6px; }
+    h2 { font-size: 19px; }
+    .note { margin: 16px 20px 22px; font-size: 13.5px; }
+    footer { padding: 16px 20px 18px; }
+  }
+  @media (max-width: 640px) { body { padding: 12px 6px; } }
+</style>
+</head>
+<body>
+<main class="wrapper" id="wrapper">
+  <header>
+    <div class="kicker">成本比較 · 美國對中國境內</div>
+    <h1>每顆Blackwell GPU的硬體成本，<span class="underline">美國對上中國境內</span></h1>
+    <p class="deck">每顆GPU的硬體成本（未稅）：美國以中位數區間呈現，中國境內為推估的單一數值。</p>
+  </header>
+
+  <div class="keys">
+    <span class="k"><span class="sw us2"><i></i><b></b></span>美國中位數區間（兩端為200系列與300系列各自的中位數）</span>
+    <span class="k"><span class="sw cn"></span>中國境內推估</span>
+  </div>
+
+  <section class="section group">
+    <h2>B200／B300<span class="gloss">Blackwell資料中心GPU，單顆硬體成本</span></h2>
+    <div class="chart">
+      <div class="axis-top"><div class="unit">單位：萬美元</div><div class="ticks"><span style="left:0.00%">0</span><span style="left:25.00%">4</span><span style="left:50.00%">8</span><span style="left:75.00%">12</span><span style="left:100.00%">16</span></div></div>
+      <div class="row">
+        <div class="rl"><strong>美國</strong><span>中位數區間</span></div>
+        <div class="track"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i>
+          <div class="bar us-lo" style="width:34.94%"></div>
+          <div class="bar us-hi" style="left:34.94%;width:6.38%"></div>
+          <span class="val out num" style="left:calc(41.31% + 8px)">5.59萬至6.61萬美元</span>
+        </div>
+        <div class="ntd">約新台幣185萬至219萬元</div>
+      </div>
+      <div class="row">
+        <div class="rl"><strong>中國境內</strong><span>推估值</span></div>
+        <div class="track"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i>
+          <div class="bar cn" style="width:59.88%"><span class="val in num">9.58萬美元</span></div>
+        </div>
+        <div class="ntd">約新台幣317萬元</div>
+      </div>
+    </div>
+    <div class="extra"><span class="etag">另計</span>若加上資料中心建置成本，中國境內推估為<strong class="num">10.9萬美元</strong>（約新台幣361萬元）。建置成本另計，不與上方硬體成本並排比較。</div>
+  </section>
+
+  <section class="section group">
+    <h2>GB200／GB300<span class="gloss">Grace處理器搭配Blackwell GPU的組合，單顆硬體成本</span></h2>
+    <div class="chart">
+      <div class="axis-top"><div class="unit">單位：萬美元</div><div class="ticks"><span style="left:0.00%">0</span><span style="left:25.00%">4</span><span style="left:50.00%">8</span><span style="left:75.00%">12</span><span style="left:100.00%">16</span></div></div>
+      <div class="row">
+        <div class="rl"><strong>美國</strong><span>中位數區間</span></div>
+        <div class="track"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i>
+          <div class="bar us-lo" style="width:36.06%"></div>
+          <div class="bar us-hi" style="left:36.06%;width:6.13%"></div>
+          <span class="val out num" style="left:calc(42.19% + 8px)">5.77萬至6.75萬美元</span>
+        </div>
+        <div class="ntd">約新台幣191萬至223萬元</div>
+      </div>
+      <div class="row">
+        <div class="rl"><strong>中國境內</strong><span>推估值</span></div>
+        <div class="track"><i style="left:0.00%"></i><i style="left:25.00%"></i><i style="left:50.00%"></i><i style="left:75.00%"></i><i style="left:100.00%"></i>
+          <div class="bar cn" style="width:80.06%"><span class="val in num">12.81萬美元</span></div>
+        </div>
+        <div class="ntd">約新台幣424萬元</div>
+      </div>
+    </div>
+    <div class="extra"><span class="etag">另計</span>若加上資料中心建置成本，中國境內推估為<strong class="num">14.1萬美元</strong>（約新台幣467萬元）。建置成本另計，不與上方硬體成本並排比較。</div>
+  </section>
+
+  <div class="note">
+    <strong>怎麼讀這張圖</strong>
+    <ul>
+      <li>金額單位為美元，含網路與儲存設備，未稅。</li>
+      <li>中國境內數字是報告依中國上市公司公開文件推算的模型成本，不是實際成交價。</li>
+      <li>新台幣依中央銀行2026年12月11日收盤匯率33.096元換算。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div>資料來源：<a href="https://unemploymentlabs.com/checkpoint-forensics-2" target="_blank" rel="noopener noreferrer">Unemployment Labs〈Checkpoint Forensics 2〉（Will DePue，2026年12月12日）</a></div>
+    <div class="made"><strong>《數位時代》製作</strong>　｜　製圖：2026年12月14日</div>
+  </footer>
+</main>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const d = document.getElementById("desktopButton");
+  const m = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    d.classList.toggle("active", desktop);
+    m.classList.toggle("active", !desktop);
+    d.setAttribute("aria-pressed", String(desktop));
+    m.setAttribute("aria-pressed", String(!desktop));
+  };
+  d.addEventListener("click", () => setMode("desktop"));
+  m.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+
+</body>
+</html>

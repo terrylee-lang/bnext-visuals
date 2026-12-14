@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六家中國AI實驗室的模型權重晶片指紋 ｜ 數位時代</title>
+<meta name="description" content="報告比對模型初始權重的數值指紋，推定騰訊、阿里巴巴、DeepSeek、月之暗面、MiniMax、螞蟻集團六家中國AI實驗室使用的輝達晶片。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-orange-deep: #E55A0F;
+    --bn-orange-soft: #FFE7D6;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --cool-400: #8A93A0;
+    --slate-700: #2A3142;
+    --alert-red: #E63946;
+    --tech-cyan: #3DB5C6;
+    --hairline: rgba(15, 26, 46, 0.12);
+    --num: "Inter", "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    padding: 24px 14px;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    text-wrap: pretty;
+  }
+  h1, h2, h3, .deck { text-wrap: balance; }
+  a { color: inherit; }
+  .num { font-family: var(--num); font-feature-settings: 'tnum' 1; }
+  .nw { white-space: nowrap; }
+
+  .wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--warm-300);
+    border-radius: 8px;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+  header { padding: 32px 36px 26px; border-bottom: 3px solid var(--bn-black); }
+  .kicker {
+    margin-bottom: 10px;
+    color: var(--bn-orange-deep);
+    font-family: var(--num);
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: 0.02em; font-weight: 900; }
+  h1 .underline {
+    text-decoration: underline; text-decoration-thickness: 4px;
+    text-underline-offset: 7px; text-decoration-color: var(--bn-orange);
+  }
+  .deck { max-width: 740px; margin: 0; color: var(--cool-600); font-size: 16px; line-height: 1.8; }
+
+  .section { padding: 26px 36px 8px; }
+  .section-title {
+    margin-bottom: 4px; color: var(--cool-600);
+    font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  }
+  h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: 0.02em; }
+
+  .note {
+    margin: 18px 36px 28px; padding: 14px 18px;
+    background: var(--paper-3); border-left: 4px solid var(--bn-orange);
+    color: var(--cool-600); font-size: 14px; line-height: 1.75;
+  }
+  .note strong { color: var(--bn-black); }
+  .note ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .note li { margin: 3px 0; }
+
+  footer {
+    padding: 18px 36px 20px;
+    background: var(--bn-navy); color: var(--paper);
+    font-size: 13px; line-height: 1.75;
+  }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
+  footer .made { margin-top: 4px; color: var(--paper-4); }
+
+  .preview-toolbar {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 9999;
+    gap: 2px; padding: 4px; background: var(--bn-navy); border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-family: var(--num);
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    padding: 7px 13px; color: var(--paper-4); background: transparent; border: 0; border-radius: 0;
+    cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+  }
+  .preview-toolbar button.active { color: var(--paper); background: var(--bn-orange); }
+
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 36px; background: var(--paper-3); border-bottom: 1px solid var(--warm-300); font-size: 14px; color: var(--cool-600); }
+  .legend .lg { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+  .chip { display: inline-block; white-space: nowrap; padding: 4px 11px; border-radius: 0; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.01em; }
+  .chip.hopper { background: var(--paper-2); color: var(--cool-600); border: 1px solid var(--cool-400); }
+  .chip.blackwell { background: var(--bn-black); color: var(--paper); border: 1px solid var(--bn-black); }
+
+  .cols-head, .row { display: grid; grid-template-columns: minmax(0, 1fr) 128px 244px; column-gap: 14px; align-items: center; }
+  .cols-head { padding: 12px 36px 10px 194px; color: var(--cool-600); font-family: var(--num); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+
+  .lab { display: flex; border-top: 1px solid var(--warm-300); }
+  .lab:last-child { border-bottom: 1px solid var(--warm-300); }
+  .lab-head { flex: none; width: 176px; padding: 16px 12px 16px 36px; }
+  .lab.switch .lab-head { width: 176px; padding-left: 32px; box-shadow: none; border-left: 4px solid var(--bn-orange); margin-left: 0; }
+  .lab-name { font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .lab-en { margin-left: 8px; font-family: var(--num); font-size: 13px; color: var(--cool-600); font-weight: 500; line-height: 1.4; }
+  .tag { display: inline-block; margin-top: 8px; padding: 1px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.6; border-radius: 0; white-space: nowrap; }
+  .tag.new { color: var(--bn-black); border: 1px solid var(--bn-black); }
+  .tag.old { color: var(--cool-600); border: 1px solid var(--warm-300); }
+
+  .rows { flex: 1; min-width: 0; padding: 6px 36px 6px 18px; }
+  .row { padding: 9px 0; }
+  .row + .row { border-top: 1px dashed var(--warm-300); }
+  .model { font-family: var(--num); font-size: 16px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .date { font-size: 14.5px; line-height: 1.5; }
+  .date small { display: block; font-size: 12.5px; color: var(--cool-600); }
+  .swap { display: grid; grid-template-columns: minmax(0, 1fr) 128px 244px; column-gap: 14px; padding: 2px 0; color: var(--bn-orange-deep); font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; }
+  .swap span { grid-column: 3; }
+
+  .stat-line { padding: 0 36px; }
+
+  @container (max-width: 640px) {
+    .legend { padding: 12px 20px; }
+    .legend .lg { white-space: normal; align-items: flex-start; }
+    .legend .lg .chip { flex: none; }
+    .cols-head { display: none; }
+    .lab { display: block; }
+    .lab.switch { border-left: 4px solid var(--bn-orange); }
+    .lab-head { width: auto; padding: 14px 20px 4px; }
+    .lab.switch .lab-head { width: auto; padding-left: 16px; border-left: 0; }
+    .lab-name { font-size: 18px; }
+    .tag { margin-top: 6px; display: table; }
+    .rows { padding: 2px 20px 12px; }
+    .lab.switch .rows { padding-left: 16px; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 10px 0; align-items: baseline; }
+    .row > div:nth-child(3) { grid-column: 1 / -1; }
+    .date { text-align: right; }
+    .date small { display: block; }
+    .swap { display: block; padding: 0 0 2px; }
+    .swap span { display: inline; }
+  }
+
+  @container (max-width: 640px) {
+
+    header { padding: 24px 20px 20px; }
+    h1 { font-size: 24px; }
+    .deck { font-size: 15px; }
+    .section { padding: 22px 20px 6px; }
+    h2 { font-size: 19px; }
+    .note { margin: 16px 20px 22px; font-size: 13.5px; }
+    footer { padding: 16px 20px 18px; }
+  }
+  @media (max-width: 640px) { body { padding: 12px 6px; } }
+</style>
+</head>
+<body>
+<main class="wrapper" id="wrapper">
+  <header>
+    <div class="kicker">權重指紋 · 六家中國AI實驗室</div>
+    <h1>六家中國AI實驗室，模型初始權重的<span class="underline">晶片指紋</span></h1>
+    <p class="deck">報告從模型初始權重的數值特徵，推定建立權重的是哪一種輝達晶片。騰訊與阿里的新模型，已從Hopper換成Blackwell。</p>
+  </header>
+
+  <div class="legend">
+    <span class="lg"><span class="chip hopper">輝達Hopper</span>上一代晶片</span>
+    <span class="lg"><span class="chip blackwell">輝達Blackwell</span>新一代晶片，出口中國須取得美國許可</span>
+  </div>
+
+  <section>
+    <div class="cols-head"><div>模型</div><div>發布</div><div>驗出的晶片</div></div>
+    <div class="lab switch">
+      <div class="lab-head">
+        <div><span class="lab-name">騰訊</span><span class="lab-en">Tencent</span></div>
+        <span class="tag new">12月報告新增</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">Hy4-preview</div>
+          <div class="date num">2026年8月</div>
+          <div><span class="chip hopper">輝達Hopper（上一代）</span></div>
+        </div>
+        <div class="swap"><span>↓ 新一代模型換成Blackwell</span></div>
+        <div class="row">
+          <div class="model">Hy4-flash</div>
+          <div class="date num">2026年11月</div>
+          <div><span class="chip blackwell">輝達Blackwell GB200／GB300</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab switch">
+      <div class="lab-head">
+        <div><span class="lab-name">阿里巴巴</span><span class="lab-en">Alibaba</span></div>
+        <span class="tag new">12月報告新增</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">Qwen3.8</div>
+          <div class="date num">2026年8月</div>
+          <div><span class="chip hopper">輝達Hopper（上一代）</span></div>
+        </div>
+        <div class="swap"><span>↓ 新一代模型換成Blackwell</span></div>
+        <div class="row">
+          <div class="model">Qwen4-35B-A3B</div>
+          <div class="date num">2026年12月</div>
+          <div><span class="chip blackwell">輝達Blackwell GB200／GB300</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="lab-head">
+        <div><span class="lab-name">DeepSeek</span><span class="lab-en"></span></div>
+        <span class="tag old">11月報告點名</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">DeepSeek-V4-Flash、V4-Pro</div>
+          <div class="date num">2026年4月</div>
+          <div><span class="chip blackwell">輝達Blackwell</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="lab-head">
+        <div><span class="lab-name">月之暗面</span><span class="lab-en">Moonshot AI</span></div>
+        <span class="tag old">11月報告點名</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">Kimi K3、K3.1-Pro</div>
+          <div class="date num">2026年7月<small>K3.1-Pro為11月</small></div>
+          <div><span class="chip blackwell">輝達Blackwell GB200／GB300</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="lab-head">
+        <div><span class="lab-name">MiniMax</span><span class="lab-en"></span></div>
+        <span class="tag old">11月報告點名</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">MiniMax-M3</div>
+          <div class="date num">2026年6月</div>
+          <div><span class="chip blackwell">輝達Blackwell B200／B300</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="lab-head">
+        <div><span class="lab-name">螞蟻集團</span><span class="lab-en">Ant Group</span></div>
+        <span class="tag old">11月報告點名</span>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="model">Ling-3.1-flash</div>
+          <div class="date num">2026年10月</div>
+          <div><span class="chip blackwell">輝達Blackwell GB200／GB300</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>怎麼讀這張表</strong>
+    <ul>
+      <li>騰訊、阿里為12月報告新增；其餘四家為11月報告點名。</li>
+      <li>Blackwell出口中國須取得美國許可，報告稱未見任何許可紀錄。</li>
+      <li>Hopper讀數無法區分H800、H100或H200。</li>
+      <li>指紋顯示的是「建立初始權重的晶片」，不等於證明整個訓練都在該晶片上完成。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div>資料來源：<a href="https://unemploymentlabs.com/checkpoint-forensics-2" target="_blank" rel="noopener noreferrer">Unemployment Labs〈Checkpoint Forensics 2〉（Will DePue，2026年12月12日）</a></div>
+    <div class="made"><strong>《數位時代》製作</strong>　｜　製圖：2026年12月14日</div>
+  </footer>
+</main>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <button type="button" id="desktopButton" class="active" aria-pressed="true">桌機</button>
+  <button type="button" id="mobileButton" aria-pressed="false">手機</button>
+</div>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("preview")) return;
+  const wrapper = document.getElementById("wrapper");
+  const toolbar = document.getElementById("previewToolbar");
+  const d = document.getElementById("desktopButton");
+  const m = document.getElementById("mobileButton");
+  toolbar.classList.add("show");
+  const setMode = (mode) => {
+    const desktop = mode === "desktop";
+    wrapper.style.maxWidth = desktop ? "880px" : "390px";
+    d.classList.toggle("active", desktop);
+    m.classList.toggle("active", !desktop);
+    d.setAttribute("aria-pressed", String(desktop));
+    m.setAttribute("aria-pressed", String(!desktop));
+  };
+  d.addEventListener("click", () => setMode("desktop"));
+  m.addEventListener("click", () => setMode("mobile"));
+})();
+</script>
+
+</body>
+</html>

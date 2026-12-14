@@ -10,6 +10,10 @@
 
 | 配件 | 對應文章 | 上線日 | 路徑 |
 |------|----------|--------|------|
+| 每顆Blackwell GPU的硬體成本，美國對上中國境內 | 即時新聞「權重指紋露餡」（2026-12-14）：B200／B300與GB200／GB300每顆硬體成本：美國中位數區間對照中國境內推估值，含新台幣對照與另計的建置成本，未稅。桌機實測1,259px，建議iframe高度1,359px；手機於框內捲動。 | 2026-12-14 | [`2026/12-blackwell-gpu-hardware-cost.html`](./2026/12-blackwell-gpu-hardware-cost.html) |
+| 「L20D」這個名字，用空格補到和B300一樣長 | 即時新聞「權重指紋露餡」（2026-12-14）：19格字元圖對照輝達驅動程式的正式型號名稱與阿里相關選卡紀錄裡的名稱：後者11位元組加8個空格，長度與前者相同。桌機實測815px，建議iframe高度915px；手機於框內捲動。 | 2026-12-14 | [`2026/12-l20d-name-comparison.html`](./2026/12-l20d-name-comparison.html) |
+| 中國境內的Blackwell GPU紀錄，落在哪些地方 | 即時新聞「權重指紋露餡」（2026-12-14）：簡化地圖標示兩類紀錄：實心紅點為阿里相關效能紀錄指向的伺服器區域，空心藍圈為相關機構總部所在地，附資料口徑與未標示的識別碼說明。桌機實測1,051px，建議iframe高度1,151px；手機於框內捲動。 | 2026-12-14 | [`2026/12-china-blackwell-gpu-map.html`](./2026/12-china-blackwell-gpu-map.html) |
+| 六家中國AI實驗室，模型初始權重的晶片指紋 | 即時新聞「權重指紋露餡」（2026-12-14）：權重晶片指紋報告：騰訊、阿里巴巴、DeepSeek、月之暗面、MiniMax、螞蟻集團六家實驗室的模型、發布時間與驗出的輝達晶片，騰訊與阿里由Hopper換成Blackwell。桌機實測1,373px，建議iframe高度1,473px；手機於框內捲動。 | 2026-12-14 | [`2026/12-china-ai-chip-fingerprint-labs.html`](./2026/12-china-ai-chip-fingerprint-labs.html) |
 | Muse 提示詞產生器 | 教學文「Muse台灣版提示詞指南」：6組情境加通用模板，選情境、改欄位，即時組出可直接貼給Muse的提示詞，一鍵複製。桌機實測669px，建議iframe高度800px；手機最高807px。 | 2026-12-10 | [`2026/12-muse-prompt-builder.html`](./2026/12-muse-prompt-builder.html) |
 | Muse 技能挑選器 | 教學文「MESE新手大補帖」：15個新手適用技能依類別篩選，可複製GitHub連結貼給Muse安裝，5個實測技能可展開實測結果。桌機實測1,333px，建議iframe高度1,433px；手機於框內捲動。 | 2026-12-10 | [`2026/12-muse-skill-picker.html`](./2026/12-muse-skill-picker.html) |
 | 起訴書指控的走私路徑 | 美起訴書揭走私手法！中企老闆替Megaspeed買美超微伺服器，轉運輝達晶片赴中：追加起訴書指控的四階段路徑（出資、換手下單、假伺服器應付稽查、真貨流向）。桌機實測662px，建議iframe高度762px；手機於框內捲動。 | 2026-12-09 | [`2026/12-megaspeed-smuggling-route.html`](./2026/12-megaspeed-smuggling-route.html) |
