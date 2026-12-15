@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的工作出路還剩幾條？27種衰退職業的轉職路徑 ｜ 數位時代</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bn-orange: #FF6B1A;
+    --bn-navy: #0F1A2E;
+    --bn-black: #1A1A1A;
+    --paper: #FAF7F1;
+    --paper-2: #F5F3EF;
+    --paper-3: #ECE8DF;
+    --paper-4: #E3DECF;
+    --warm-300: #D4D0C8;
+    --cool-600: #5C6470;
+    --cool-400: #8A93A0;
+    --slate-700: #2A3142;
+    --hairline: rgba(15, 26, 46, 0.12);
+    --signal-yellow: #F5C518;
+    --alert-red: #E63946;
+    --tech-cyan: #3DB5C6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--bn-black);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    text-wrap: pretty;
+  }
+  body { padding: 28px 20px 40px; }
+  @media (max-width: 640px) { body { padding: 20px 10px 32px; } }
+
+  .num { font-family: "Inter", "Noto Sans TC", sans-serif; font-feature-settings: 'tnum' 1; }
+  h1, h2, h3, .deck { text-wrap: balance; }
+  button, select, input { font-family: inherit; color: var(--bn-black); }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    container-type: inline-size;
+    transition: max-width 0.25s ease;
+  }
+
+  /* ---------- Header ---------- */
+  header { padding: 4px 4px 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 16px; }
+  .kicker {
+    font-family: "Inter", "Noto Sans TC", sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--bn-orange); margin-bottom: 10px;
+  }
+  h1 { font-size: 32px; line-height: 1.3; font-weight: 900; margin: 0 0 12px; letter-spacing: 0.02em; }
+  .deck { font-size: 17px; line-height: 1.8; margin: 0; color: var(--slate-700); }
+
+  .meta-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+    font-size: 14px; line-height: 1.6; color: var(--cool-600); padding: 0 4px 16px;
+  }
+  .meta-chunk { white-space: nowrap; }
+  .meta-bar strong { color: var(--bn-black); font-weight: 500; }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .stat { background: var(--paper-2); border: 1px solid var(--warm-300); border-radius: 8px; padding: 16px 16px 14px; }
+  .stat .big { font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--bn-black); }
+  .stat .big small { font-size: 22px; font-weight: 600; }
+  .stat.hot .big { color: var(--bn-orange); }
+  .stat p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--slate-700); }
+
+  /* ---------- Section ---------- */
+  .section-title { font-family: "Inter", "Noto Sans TC", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--cool-600); margin: 0 4px 6px; }
+  .section-headline { font-size: 24px; line-height: 1.4; font-weight: 700; margin: 0 4px 8px; letter-spacing: 0.02em; }
+  .section-lead { font-size: 15px; line-height: 1.7; color: var(--slate-700); margin: 0 4px 16px; }
+
+  /* ---------- Picker ---------- */
+  .picker { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .field select, .field input {
+    width: 100%; min-height: 46px; padding: 8px 12px; font-size: 16px;
+    background: var(--paper); border: 1px solid var(--cool-400); border-radius: 8px;
+  }
+  .field select:focus-visible, .field input:focus-visible, .role-btn:focus-visible {
+    outline: 2px solid var(--bn-orange); outline-offset: 2px;
+  }
+
+  /* ---------- Groups and rows ---------- */
+  .group { margin-bottom: 24px; }
+  .group-head { background: var(--paper-3); border: 1px solid var(--warm-300); border-bottom: 0; padding: 12px 14px; border-radius: 8px 8px 0 0; }
+  .group-head .line1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge { display: inline-block; font-size: 14px; font-weight: 700; padding: 3px 10px; line-height: 1.5; border: 1px solid var(--bn-navy); background: var(--paper); color: var(--bn-black); }
+  .badge.limited { background: var(--bn-navy); color: var(--paper); }
+  .badge.stretch { background: var(--paper-4); }
+  .gcount { font-size: 14px; color: var(--cool-600); }
+  .gdef { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--slate-700); }
+
+  .rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--warm-300); border-radius: 0 0 8px 8px; background: var(--paper); }
+  .role { border-top: 1px solid var(--hairline); }
+  .role:first-child { border-top: 0; }
+  .role.open { background: var(--paper-2); }
+
+  .role-btn {
+    display: grid; grid-template-columns: 220px 1fr 72px 22px; align-items: center; column-gap: 14px;
+    width: 100%; min-height: 48px; padding: 8px 14px; background: transparent; border: 0; text-align: left; cursor: pointer;
+  }
+  .role-btn:hover { background: var(--paper-2); }
+  .role.open .role-btn { background: var(--paper-3); }
+  .r-name { font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .r-bar { display: block; height: 14px; background: var(--paper-3); }
+  .role.open .r-bar { background: var(--paper-4); }
+  .r-bar i { display: block; height: 100%; background: var(--slate-700); }
+  .r-val { text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .r-val small { font-size: 13px; font-weight: 500; color: var(--cool-600); margin-right: 2px; }
+  .r-chev { width: 9px; height: 9px; border-right: 2px solid var(--cool-600); border-bottom: 2px solid var(--cool-600); transform: rotate(45deg); justify-self: center; margin-top: -4px; transition: transform 0.15s; }
+  .role.open .r-chev { transform: rotate(225deg); margin-top: 4px; }
+  .role.hidden { display: none; }
+  .group.hidden { display: none; }
+  .empty { display: none; padding: 20px 14px; font-size: 15px; color: var(--cool-600); border: 1px solid var(--warm-300); border-radius: 8px; margin-bottom: 24px; }
+  .empty.show { display: block; }
+
+  /* ---------- Panel ---------- */
+  .panel { padding: 6px 14px 18px; }
+  .panel[hidden] { display: none; }
+  .p-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 10px; }
+  .p-title h3 { margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700; }
+  .p-title .en { font-family: "Inter", sans-serif; font-size: 14px; color: var(--cool-600); }
+  .p-type { font-size: 15px; line-height: 1.7; margin: 0 0 14px; color: var(--slate-700); }
+  .p-type .badge { margin-right: 8px; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .fact { background: var(--paper); border: 1px solid var(--warm-300); border-radius: 8px; padding: 12px 14px; }
+  .fact .k { font-size: 14px; color: var(--cool-600); line-height: 1.5; }
+  .fact .v { font-size: 28px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+  .fact .v.orange { color: var(--bn-orange); }
+  .fact .v small { font-size: 16px; font-weight: 600; }
+  .fact .v .txt { font-family: "Noto Sans TC", "PingFang TC", sans-serif; }
+  .fact .s { font-size: 13px; color: var(--cool-600); line-height: 1.5; }
+  .facts-cap { font-size: 13px; line-height: 1.6; color: var(--cool-600); margin: 0 0 16px; }
+
+  .p-sub { font-size: 16px; font-weight: 700; margin: 4px 0 4px; }
+  .p-sum { font-size: 15px; line-height: 1.7; margin: 0 0 10px; color: var(--slate-700); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; display: inline-block; flex: none; }
+  .sw.d { background: var(--alert-red); }
+  .sw.b { background: var(--signal-yellow); }
+  .sw.a { background: var(--tech-cyan); }
+
+  .prow { display: grid; grid-template-columns: 210px 1fr 56px; align-items: center; column-gap: 14px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+  .prow .lab b { font-size: 15px; font-weight: 700; display: block; line-height: 1.4; }
+  .prow .lab span { font-size: 13px; color: var(--cool-600); line-height: 1.5; display: block; }
+  .track { background: var(--paper-3); height: 30px; display: flex; align-items: stretch; }
+  .stack { display: flex; height: 100%; }
+  .seg { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; font-family: "Inter", sans-serif; font-feature-settings: 'tnum' 1; font-size: 14px; font-weight: 700; color: var(--bn-black); border-right: 1px solid var(--paper); }
+  .seg:last-child { border-right: 0; }
+  .seg.d { background: var(--alert-red); }
+  .seg.b { background: var(--signal-yellow); }
+  .seg.a { background: var(--tech-cyan); }
+  .track .none { font-size: 13px; color: var(--cool-600); padding-left: 10px; align-self: center; }
+  .tot { text-align: right; font-size: 14px; color: var(--cool-600); white-space: nowrap; }
+  .scale-cap { font-size: 13px; color: var(--cool-600); line-height: 1.6; margin: 6px 0 0; }
+
+  .note { margin: 14px 0 0; padding: 12px 14px; background: var(--paper); border: 1px solid var(--warm-300); border-left: 4px solid var(--bn-navy); font-size: 15px; line-height: 1.7; }
+  .note b { display: block; font-size: 13px; color: var(--cool-600); margin-bottom: 2px; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 28px; padding: 16px 4px 0; border-top: 1px solid var(--hairline); font-size: 13px; line-height: 1.7; color: var(--cool-600); }
+  footer strong { color: var(--bn-black); }
+  footer ul { margin: 8px 0 8px; padding-left: 1.2em; }
+  footer li { margin-bottom: 3px; }
+
+  /* ---------- Mobile (container query 主軌) ---------- */
+  @container (max-width: 640px) {
+    header { padding-bottom: 14px; }
+    h1 { font-size: 26px; }
+    .deck { font-size: 16px; }
+    .meta-bar { flex-direction: column; gap: 2px; }
+    .stats { grid-template-columns: 1fr; gap: 10px; }
+    .stat { display: flex; align-items: center; gap: 14px; padding: 12px 14px; }
+    .stat .big { font-size: 34px; flex: none; min-width: 76px; }
+    .stat p { margin: 0; }
+    .section-headline { font-size: 21px; }
+    .picker { grid-template-columns: 1fr; }
+    .role-btn { grid-template-columns: 1fr auto 22px; row-gap: 6px; padding: 10px 12px; }
+    .r-name { grid-column: 1; grid-row: 1; }
+    .r-val { grid-column: 2; grid-row: 1; }
+    .r-chev { grid-column: 3; grid-row: 1; }
+    .r-bar { grid-column: 1 / -1; grid-row: 2; height: 10px; }
+    .panel { padding: 4px 12px 16px; }
+    .p-title h3 { font-size: 20px; }
+    .fact .v { font-size: 24px; }
+    .prow { grid-template-columns: 1fr auto; row-gap: 6px; }
+    .prow .lab { grid-column: 1; grid-row: 1; }
+    .prow .tot { grid-column: 2; grid-row: 1; align-self: start; }
+    .prow .track { grid-column: 1 / -1; grid-row: 2; }
+    .group-head { padding: 10px 12px; }
+  }
+
+  /* ---------- Preview toolbar（編輯用，?preview=1 才顯示） ---------- */
+  .preview-toolbar {
+    display: none; position: fixed; top: 14px; right: 14px; z-index: 9999;
+    background: var(--bn-navy); padding: 4px; border-radius: 6px; gap: 2px;
+    font-family: "Inter", "Noto Sans TC", sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .preview-toolbar.show { display: flex; }
+  .preview-toolbar button {
+    border: 0; padding: 7px 13px; font-size: 12px; font-weight: 700;
+    background: transparent; color: rgba(250, 247, 241, 0.55); cursor: pointer;
+    border-radius: 4px; transition: all 0.15s; font-family: inherit;
+  }
+  .preview-toolbar button:hover { color: var(--paper); }
+  .preview-toolbar button.active { background: var(--bn-orange); color: var(--paper); }
+  .preview-toolbar .label { font-size: 10px; color: rgba(250, 247, 241, 0.45); padding: 0 8px; align-self: center; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="kicker">互動查詢 · 轉職出路</div>
+    <h1>你的工作出路還剩幾條？</h1>
+    <p class="deck">世界經濟論壇（WEF）《未來就業報告2027》列出27種預期衰退的職業。這些工作的人，最相近的下一份工作往往也在萎縮。選你的職業，看轉職出路有幾條、是增是減。</p>
+  </header>
+
+  <div class="meta-bar">
+    <div><span class="meta-chunk">資料來源：<strong>世界經濟論壇《未來就業報告2027》</strong></span></div>
+    <div><span class="meta-chunk">預估期間：2027到2032年</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat hot"><div class="big num">18<small>%</small></div><p>「出路很少」6種職業的預估平均減幅</p></div>
+    <div class="stat"><div class="big num">11<small>%</small></div><p>其他兩組（出路明確、要多跨一步）的預估平均減幅</p></div>
+    <div class="stat"><div class="big num">44<small>%</small></div><p>衰退職業的「非常相近職業」中，也在衰退的占比。成長職業同項只有11%</p></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">FIGURE 01 · 全覽與查詢</div>
+    <h2 class="section-headline">27種衰退職業，依出路分三組，組內按減幅排序</h2>
+    <p class="section-lead">條長是2027到2032年的預估淨減幅（最長為30%）。點任一列展開，或用下方選單、搜尋框找到你的職業。</p>
+
+    <div class="picker">
+      <div class="field">
+        <label for="roleSelect">選擇職業</label>
+        <select id="roleSelect"></select>
+      </div>
+      <div class="field">
+        <label for="roleSearch">搜尋職業</label>
+        <input id="roleSearch" type="search" placeholder="輸入職業名稱，例如：收銀" autocomplete="off">
+      </div>
+    </div>
+
+    <div id="groups"></div>
+    <div class="empty" id="empty">找不到符合的職業。報告只涵蓋這27種預期衰退的職業。</div>
+  </div>
+
+  <footer>
+    <div><strong>《數位時代》</strong>　|　<span class="meta-chunk">資料整理：數位時代</span>　|　<span class="meta-chunk">製圖：2026年12月15日</span></div>
+    <div>資料來源：世界經濟論壇《未來就業報告2027》圖2.2、圖4.7、圖4.9、表4.1、表4.2（2026年12月）</div>
+    <ul>
+      <li>數字為受訪雇主的預期，不是預測。</li>
+      <li>預估減幅依報告圖2.2判讀並四捨五入至整數；報告內文有寫明數字者，以內文為準。</li>
+      <li>相關職業數量依報告圖4.7，僅計入報告調查涵蓋的職業。報告只提供數量，沒有列出職業名稱。</li>
+      <li>2032年方向依報告圖4.9的模型推估，只計非常相近或相近的成長路徑，計算基礎與上述數量不同，因此只呈現方向。</li>
+      <li>報告調查的55個經濟體不含台灣，台灣的職業結構與轉職市場可能不同。</li>
+    </ul>
+  </footer>
+
+</div>
+
+<div class="preview-toolbar" id="previewToolbar" role="toolbar" aria-label="預覽模式切換">
+  <span class="label">預覽</span>
+  <button type="button" class="active" data-mode="desktop" aria-pressed="true">桌機</button>
+  <button type="button" data-mode="mobile" aria-pressed="false">手機</button>
+</div>
+
+<script>
+(function () {
+  var ROLES = [{"id":"r00","z":"物料與倉儲記錄員","e":"Material-recording and stock-keeping clerks","t":"clear","c":"25%","p":25,"v":[[1,2,4],[1,4,1],[1,6,7]],"o":"more","n":null},{"id":"r01","z":"網頁開發人員","e":"Web developers","t":"clear","c":"22%","p":22,"v":[[0,3,1],[0,1,6],[1,1,3]],"o":"fewer","n":"相近職業平均預估成長18%，但到2032年相近的成長路徑會減少。"},{"id":"r02","z":"銀行櫃員","e":"Bank tellers and related clerks","t":"clear","c":"20%","p":20,"v":[[2,0,0],[0,0,1],[3,2,0]],"o":"more","n":null},{"id":"r03","z":"軟體測試人員","e":"Software testers","t":"clear","c":"16%","p":16,"v":[[0,1,3],[0,0,4],[0,4,3]],"o":"fewer","n":null},{"id":"r04","z":"保險核保人員","e":"Insurance underwriters","t":"clear","c":"12%","p":12,"v":[[1,1,1],[1,1,1],[3,1,2]],"o":null,"n":null},{"id":"r05","z":"平面設計師","e":"Graphic designers","t":"clear","c":"11%","p":11,"v":[[0,1,0],[0,2,1],[2,3,2]],"o":"fewer","n":null},{"id":"r06","z":"招募人員","e":"Recruiters","t":"clear","c":"10%","p":10,"v":[[0,1,0],[1,3,1],[1,3,2]],"o":"fewer","n":null},{"id":"r07","z":"市調研究人員","e":"Survey researchers","t":"clear","c":"8%","p":8,"v":[[0,1,1],[0,2,7],[0,1,1]],"o":"fewer","n":null},{"id":"r08","z":"律師助理與法務助理","e":"Paralegals and legal assistants","t":"clear","c":"7%","p":7,"v":[[2,0,1],[1,0,1],[1,5,1]],"o":"more","n":null},{"id":"r09","z":"產權調查人員","e":"Title examiners, abstractors and searchers","t":"clear","c":"6%","p":6,"v":[[2,0,0],[0,0,1],[1,4,1]],"o":null,"n":null},{"id":"r10","z":"商業服務與行政經理","e":"Business services and administration managers","t":"clear","c":"4%","p":4,"v":[[1,1,1],[1,2,0],[1,2,3]],"o":"more","n":null},{"id":"r11","z":"授信與放款人員","e":"Credit and loans officers","t":"clear","c":"2%","p":2,"v":[[0,1,0],[1,1,1],[5,0,0]],"o":"same","n":null},{"id":"r12","z":"財務分析師","e":"Financial analysts","t":"clear","c":"不到1%","p":0,"v":[[0,1,3],[1,1,1],[1,4,3]],"o":"more","n":null},{"id":"r13","z":"行政助理","e":"Administrative assistants","t":"stretch","c":"22%","p":22,"v":[[2,0,0],[0,0,0],[2,3,1]],"o":"more","n":"單一最相近的職業是執行助理，同樣在減幅前15名。"},{"id":"r14","z":"客服人員","e":"Customer service workers","t":"stretch","c":"16%","p":16,"v":[[2,1,0],[0,0,0],[2,1,1]],"o":"more","n":null},{"id":"r15","z":"電話行銷人員","e":"Telemarketers","t":"stretch","c":"14%","p":14,"v":[[1,1,0],[1,0,0],[2,2,5]],"o":"more","n":null},{"id":"r16","z":"上門推銷員與街頭攤販","e":"Door-to-door sales workers, news and street vendors","t":"stretch","c":"14%","p":14,"v":[[2,0,0],[1,2,0],[2,1,1]],"o":"fewer","n":null},{"id":"r17","z":"執行助理","e":"Executive assistants","t":"stretch","c":"13%","p":13,"v":[[2,0,0],[1,0,0],[1,4,3]],"o":"more","n":"起點上沒有任何一條相近的成長路徑，報告推估到2032年會增加到6條，是拉近最多的職業之一。"},{"id":"r18","z":"會計師與稽核人員","e":"Accountants and auditors","t":"stretch","c":"10%","p":10,"v":[[1,1,0],[1,1,0],[0,2,2]],"o":"more","n":null},{"id":"r19","z":"門市銷售人員","e":"Shop salespersons","t":"stretch","c":"2%","p":2,"v":[[1,0,0],[3,0,0],[1,1,2]],"o":"same","n":null},{"id":"r20","z":"金融與保險事務人員","e":"Finance and insurance clerks","t":"stretch","c":"不到1%","p":0,"v":[[1,0,0],[1,0,0],[2,2,1]],"o":"more","n":null},{"id":"r21","z":"郵務人員","e":"Postal workers","t":"limited","c":"30%","p":30,"v":[[0,0,0],[1,0,0],[2,0,1]],"o":"same","n":null},{"id":"r22","z":"資料輸入員","e":"Data entry clerks","t":"limited","c":"26%","p":26,"v":[[0,0,0],[0,0,0],[3,1,1]],"o":"more","n":null},{"id":"r23","z":"帳務處理人員","e":"Accounting, bookkeeping and payroll clerks","t":"limited","c":"21%","p":21,"v":[[0,0,0],[2,0,0],[2,1,1]],"o":"more","n":null},{"id":"r24","z":"收銀員","e":"Cashiers","t":"limited","c":"16%","p":16,"v":[[3,0,0],[1,0,0],[3,0,0]],"o":"same","n":"報告涵蓋的職業裡，找不到任何一個相關且在成長的職業；單一最相近的職業是銀行櫃員，也在減幅前15名。"},{"id":"r25","z":"手工藝工作者","e":"Handicraft workers","t":"limited","c":"15%","p":15,"v":[[0,0,0],[0,0,0],[2,2,0]],"o":null,"n":null},{"id":"r26","z":"鈑金及結構金屬工人","e":"Sheet and structural metal workers","t":"limited","c":"1%","p":1,"v":[[0,0,0],[0,0,0],[0,1,0]],"o":"same","n":null}];
+
+  var GROUPS = [
+    { t: 'limited', label: '出路很少', def: '相關的成長職業不超過2個。' },
+    { t: 'stretch', label: '要多跨一步', def: '至少有3個相關的成長職業，但沒有一個同時「相近」又「快速成長」。轉職得換工作類型，或成長前景較溫和。' },
+    { t: 'clear', label: '出路明確', def: '至少有1個非常相近或相近、且快速成長的職業，轉職所需力氣相對小。快速成長指預估淨成長達所有職業中位數9.2%以上。' }
+  ];
+  var DIST = [
+    { k: 'v', name: '非常相近', sub: '相似度排名前5，多數經驗與技能可直接沿用' },
+    { k: 'c', name: '相近', sub: '排名6到10，需要補一些新技能' },
+    { k: 'x', name: '較遠', sub: '排名10以後，工作類型變化較大、要大幅重新訓練' }
+  ];
+  var DIR = { more: '變多', fewer: '變少', same: '持平' };
+  var MAXN = 14;     // 所有職業、所有距離中，單一距離的相關職業數量最大值（同一刻度）
+  var MAXDEC = 30;   // 減幅最大值
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function typeLabel(t) { return GROUPS.filter(function (g) { return g.t === t; })[0]; }
+
+  function valHtml(r) {
+    return r.c.indexOf('不到') === 0 ? '<small>減不到</small>' + r.c.replace('不到', '') : '<small>減</small>' + r.c;
+  }
+
+  function panelHtml(r) {
+    var g = typeLabel(r.t), tot = 0, grow = 0, dec = 0;
+    var rows = DIST.map(function (d, i) {
+      var v = r.v[i], n = v[0] + v[1] + v[2];
+      tot += n; dec += v[0]; grow += v[1] + v[2];
+      var inner;
+      if (n === 0) {
+        inner = '<div class="track"><span class="none">沒有相關職業</span></div>';
+      } else {
+        var segs = [['d', v[0], '也在衰退'], ['b', v[1], '成長（低於中位數）'], ['a', v[2], '快速成長（高於中位數）']]
+          .filter(function (s) { return s[1] > 0; })
+          .map(function (s) { return '<span class="seg ' + s[0] + '" style="flex-grow:' + s[1] + '" title="' + s[2] + s[1] + '個">' + s[1] + '</span>'; }).join('');
+        inner = '<div class="track"><div class="stack" style="width:' + (n / MAXN * 100).toFixed(2) + '%">' + segs + '</div></div>';
+      }
+      var aria = v[0] + '個也在衰退、' + v[1] + '個成長（低於中位數）、' + v[2] + '個快速成長（高於中位數）';
+      return '<div class="prow" role="group" aria-label="' + d.name + '：' + aria + '"><div class="lab"><b>' + d.name + '</b><span>' + d.sub + '</span></div>' + inner + '<div class="tot num">共' + n + '個</div></div>';
+    }).join('');
+
+    var dirTxt = r.o ? '<span class="txt">' + DIR[r.o] + '</span>' : '<span class="txt" style="font-size:20px">無推估</span>';
+    var dirSub = r.o ? '相近的成長路徑' : '報告未提供此項推估';
+    var decNum = r.c.indexOf('不到') === 0 ? '<small>不到</small>' + r.c.replace('不到', '') : r.c;
+
+    return '<div class="panel-inner">' +
+      '<div class="p-title"><h3>' + esc(r.z) + '</h3><span class="en">' + esc(r.e) + '</span></div>' +
+      '<p class="p-type"><span class="badge ' + r.t + '">' + g.label + '</span>' + esc(g.def) + '</p>' +
+      '<div class="facts">' +
+        '<div class="fact"><div class="k">2027到2032年預估淨減幅</div><div class="v orange num">' + decNum + '</div></div>' +
+        '<div class="fact"><div class="k">2032年相近的成長路徑</div><div class="v">' + dirTxt + '</div><div class="s">' + dirSub + '</div></div>' +
+      '</div>' +
+      '<p class="facts-cap">2032年方向只計非常相近與相近的成長路徑，計算方式與下方數量不同，因此只標方向。</p>' +
+      '<div class="p-sub">還有幾條出路（相關職業數量）</div>' +
+      '<p class="p-sum">三個距離合計有' + tot + '個相關職業，其中' + grow + '個在成長、' + dec + '個也在衰退。相似度依O*NET（美國勞動部職業資訊網路）排名。</p>' +
+      '<div class="legend" aria-label="色塊圖例"><span><i class="sw d"></i>也在衰退</span><span><i class="sw b"></i>成長（低於中位數）</span><span><i class="sw a"></i>快速成長（高於中位數9.2%）</span></div>' +
+      rows +
+      '<p class="scale-cap">條長依相關職業數量，所有職業使用同一刻度。數字為該色塊的職業個數。</p>' +
+      (r.n ? '<div class="note"><b>報告補充</b>' + esc(r.n) + '</div>' : '') +
+    '</div>';
+  }
+
+  var groupsEl = document.getElementById('groups');
+  var sel = document.getElementById('roleSelect');
+  var search = document.getElementById('roleSearch');
+  var emptyEl = document.getElementById('empty');
+
+  // 排序：組內按減幅由大到小
+  var html = '', optHtml = '<option value="">選擇職業（共27個）</option>';
+  GROUPS.forEach(function (g) {
+    var list = ROLES.filter(function (r) { return r.t === g.t; }).sort(function (a, b) { return b.p - a.p; });
+    html += '<section class="group" data-t="' + g.t + '"><div class="group-head"><div class="line1"><span class="badge ' + g.t + '">' + g.label + '</span><span class="gcount">' + list.length + '種職業</span></div><p class="gdef">' + g.def + '</p></div><ul class="rows">';
+    optHtml += '<optgroup label="' + g.label + '">';
+    list.forEach(function (r) {
+      var w = Math.max(r.p / MAXDEC * 100, 1.5).toFixed(1);
+      html += '<li class="role" data-id="' + r.id + '" data-q="' + esc((r.z + ' ' + r.e).toLowerCase()) + '">' +
+        '<button type="button" class="role-btn" aria-expanded="false" aria-controls="p-' + r.id + '">' +
+        '<span class="r-name">' + esc(r.z) + '</span><span class="r-bar" aria-hidden="true"><i style="width:' + w + '%"></i></span>' +
+        '<span class="r-val num">' + valHtml(r) + '</span><span class="r-chev" aria-hidden="true"></span></button>' +
+        '<div class="panel" id="p-' + r.id + '" hidden>' + panelHtml(r) + '</div></li>';
+      optHtml += '<option value="' + r.id + '">' + esc(r.z) + '（減' + r.c.replace('不到', '不到') + '）</option>';
+    });
+    html += '</ul></section>';
+    optHtml += '</optgroup>';
+  });
+  groupsEl.innerHTML = html;
+  sel.innerHTML = optHtml;
+
+  function closeAll() {
+    groupsEl.querySelectorAll('.role.open').forEach(function (li) {
+      li.classList.remove('open');
+      li.querySelector('.role-btn').setAttribute('aria-expanded', 'false');
+      li.querySelector('.panel').hidden = true;
+    });
+  }
+  function openRole(id, scroll) {
+    var li = groupsEl.querySelector('.role[data-id="' + id + '"]');
+    if (!li) return;
+    if (li.classList.contains('hidden')) { search.value = ''; filter(); }
+    closeAll();
+    li.classList.add('open');
+    li.querySelector('.role-btn').setAttribute('aria-expanded', 'true');
+    li.querySelector('.panel').hidden = false;
+    sel.value = id;
+    if (scroll) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function toggleRole(id) {
+    var li = groupsEl.querySelector('.role[data-id="' + id + '"]');
+    if (li.classList.contains('open')) { closeAll(); sel.value = ''; }
+    else openRole(id, true);
+  }
+  function filter() {
+    var q = search.value.trim().toLowerCase(), shown = 0;
+    groupsEl.querySelectorAll('.role').forEach(function (li) {
+      var hit = !q || li.getAttribute('data-q').indexOf(q) !== -1;
+      li.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    });
+    groupsEl.querySelectorAll('.group').forEach(function (g) {
+      g.classList.toggle('hidden', !g.querySelector('.role:not(.hidden)'));
+    });
+    emptyEl.classList.toggle('show', shown === 0);
+  }
+
+  groupsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.role-btn');
+    if (btn) toggleRole(btn.closest('.role').getAttribute('data-id'));
+  });
+  sel.addEventListener('change', function () { if (sel.value) openRole(sel.value, true); else closeAll(); });
+  search.addEventListener('input', filter);
+
+  // 預設狀態：全覽清單，並先展開一個有代表性的職業示範
+  var want = new URLSearchParams(location.search).get('role');
+  var def = ROLES.filter(function (r) { return r.z === (want || '收銀員'); })[0] || ROLES[0];
+  openRole(def.id, false);
+})();
+
+// 預覽工具列（編輯內部使用）
+(function () {
+  if (!new URLSearchParams(location.search).has('preview')) return;
+  var toolbar = document.getElementById('previewToolbar');
+  var wrapper = document.querySelector('.wrapper');
+  if (!toolbar || !wrapper) return;
+  toolbar.classList.add('show');
+  toolbar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    toolbar.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    wrapper.style.maxWidth = (btn.dataset.mode === 'mobile') ? '390px' : '880px';
+  });
+})();
+</script>
+</body>
+</html>
