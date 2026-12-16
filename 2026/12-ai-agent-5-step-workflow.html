@@ -106,19 +106,24 @@
   .c-desc { font-size: 14px; line-height: 1.75; margin: 0 0 14px; color: var(--slate-700); }
   .redo .c-desc { margin-bottom: 0; }
 
-  /* 底部條：人確認 / 小迴圈 */
+  /* 底部條：人確認 / 小迴圈。三條同一結構（圖示＋粗體標籤一行、短說明一行），高度一致 */
   .strip {
     margin: auto -14px 0;
-    padding: 10px 14px;
+    padding: 10px 14px 11px;
     font-size: 14px; line-height: 1.5; font-weight: 500;
-    display: flex; align-items: flex-start; gap: 8px;
+    display: block;
   }
-  .strip svg { flex: none; width: 16px; height: 16px; margin-top: 3px; }
+  .strip b { display: flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
+  .strip svg { flex: none; width: 15px; height: 15px; }
+  .strip span { display: block; padding-left: 21px; white-space: nowrap; }
   .strip.gate { background: var(--bn-navy); color: var(--paper); }
-  .strip.gate b { display: block; font-weight: 700; }
-  .strip.gate em { display: block; font-style: normal; font-weight: 500; }
   .strip.loop { background: var(--paper-3); color: var(--bn-black); border-top: 1px solid var(--warm-300); }
-  .strip.loop b { font-weight: 700; }
+
+  /* 桌機窄寬（641 到 760px）：卡片欄寬不足時放開標題與底部條的不折行 */
+  @container (min-width: 641px) and (max-width: 760px) {
+    .c-title .nw { white-space: normal; }
+    .strip span { padding-left: 0; }
+  }
 
   /* 箭頭（桌機：橫向；.v 與手機：直向） */
   .arr { position: relative; align-self: center; height: 20px; }
@@ -257,12 +262,12 @@
 
     <div class="card c2" role="listitem">
       <div class="badge num">第2步</div>
-      <h2 class="c-title">做可互動的<span class="nw">HTML原型</span>，調到<span class="nw">「感覺對了」</span></h2>
+      <h2 class="c-title"><span class="nw">做可互動的</span><span class="nw">HTML原型，</span><span class="nw">調到「感覺對了」</span></h2>
       <div class="out"><span class="out-l">產出</span><code>mockup.html</code><span class="out-n">可點擊原型</span></div>
       <p class="c-desc">用假資料做出能點來點去的雛形，不接後端。</p>
       <div class="strip gate">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>
-        <span><b>人確認</b><em>你覺得「感覺對了」才往下</em></span>
+        <b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>人確認</b>
+        <span>感覺對了才往下</span>
       </div>
     </div>
 
@@ -270,12 +275,12 @@
 
     <div class="card c3" role="listitem">
       <div class="badge num">第3步</div>
-      <h2 class="c-title">把規格與原型交給Agent，拆成小塊逐一完成</h2>
+      <h2 class="c-title"><span class="nw">把規格與原型</span><span class="nw">交給Agent，</span><span class="nw">拆成小塊逐一完成</span></h2>
       <div class="out"><span class="out-l">先列出</span><code>拆解清單</code></div>
       <p class="c-desc">Agent是會自己動手做事的AI。它先列清單，你確認後，一次只做一塊。</p>
       <div class="strip gate">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>
-        <span><b>人確認</b><em>你看過拆解清單才開工</em></span>
+        <b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg>人確認</b>
+        <span>看過清單才開工</span>
       </div>
     </div>
 
@@ -287,8 +292,8 @@
       <div class="out"><span class="out-l">同步更新</span><code>SPEC.md</code></div>
       <p class="c-desc">每完成一塊，就拿去對照原型；改了決定，規格檔也要跟著改。</p>
       <div class="strip loop">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20.5 3v6.5H14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
-        <span>對照原型、反覆修正</span>
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20.5 3v6.5H14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>反覆修正</b>
+        <span>每塊都對照原型</span>
       </div>
     </div>
 
